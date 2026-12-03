@@ -15,19 +15,25 @@
 
     <style>
         :root {
+            /* Palette Signature Pylones */
             --pylones-orange: #E85D26;
             --pylones-pink: #E92672;
             --pylones-yellow: #FACB11;
             --pylones-cyan: #0DB3D3;
             --pylones-purple: #8B3A88;
+            --pylones-green: #2ED573;
+            
+            /* Palette Signature Barrière */
             --barriere-gold: #B89758;
             --barriere-gold-light: #D4AF37;
             --barriere-gold-dark: #8C6D34;
             --barriere-black: #121214;
             --barriere-card: #1A1A1E;
             --barriere-card-light: #24242A;
+            
+            /* Couleurs communes */
             --text-light: #FFFFFF;
-            --text-muted: #A0A0A5;
+            --text-muted: #A5A5AA;
             --border-gold: rgba(184, 151, 88, 0.35);
             --border-light: rgba(255, 255, 255, 0.08);
             --transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
@@ -39,10 +45,31 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--barriere-black);
+        /* BANDEAU SUPRÊME ARC-EN-CIEL SIGNATURE PYLONES */
+        .pylones-rainbow-bar {
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(90deg, 
+                var(--pylones-orange) 0%, 
+                var(--pylones-pink) 25%, 
+                var(--pylones-yellow) 50%, 
+                var(--pylones-cyan) 75%, 
+                var(--pylones-purple) 100%
+            );
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* THEME PAR DÉFAUT : POP PYLONES */
+        body.theme-pylones {
+            background-color: #14121a;
+            background-image: 
+                radial-gradient(circle at 20px 20px, rgba(233, 38, 114, 0.12) 3px, transparent 3px),
+                radial-gradient(circle at 70px 70px, rgba(13, 179, 211, 0.12) 3px, transparent 3px),
+                radial-gradient(circle at 120px 20px, rgba(250, 203, 17, 0.10) 3px, transparent 3px);
+            background-size: 100px 100px;
             color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
             line-height: 1.6;
             overflow-x: hidden;
             display: flex;
@@ -50,14 +77,31 @@
             min-height: 100vh;
         }
 
+        /* THEME ALTERNATIF : PALACE BARRIÈRE */
+        body.theme-barriere {
+            background-color: var(--barriere-black);
+            background-image: none;
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        body.theme-barriere .pylones-rainbow-bar {
+            background: linear-gradient(90deg, var(--barriere-gold-dark), var(--barriere-gold), var(--barriere-gold-light), var(--barriere-gold));
+        }
+
         h1, h2, h3, .font-serif {
             font-family: 'Playfair Display', serif;
         }
 
-        /* BANDEAU SUPÉRIEUR */
+        /* BANDEAU HAUT VIP */
         .top-bar {
-            background: linear-gradient(90deg, #0d0d0f 0%, #1a1712 50%, #0d0d0f 100%);
-            border-bottom: 1px solid var(--border-gold);
+            background: rgba(13, 13, 15, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             padding: 8px 5%;
             font-size: 0.82rem;
             display: flex;
@@ -87,7 +131,7 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(18, 18, 20, 0.95);
+            background: rgba(18, 18, 20, 0.94);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border-gold);
             padding: 14px 5%;
@@ -102,11 +146,6 @@
             gap: 15px;
             cursor: pointer;
             text-decoration: none;
-        }
-
-        .logo-text {
-            display: flex;
-            flex-direction: column;
         }
 
         .logo-title {
@@ -163,7 +202,7 @@
 
         .nav-links a:hover, .nav-links a.active {
             color: #fff;
-            background: rgba(184, 151, 88, 0.15);
+            background: rgba(233, 38, 114, 0.15);
         }
 
         .nav-links a.active::after {
@@ -172,15 +211,42 @@
             bottom: -2px;
             left: 14px;
             right: 14px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--pylones-orange), var(--barriere-gold));
+            height: 3px;
+            background: linear-gradient(90deg, var(--pylones-orange), var(--pylones-pink), var(--pylones-cyan));
             border-radius: 2px;
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
+        }
+
+        /* BOUTON SÉLECTEUR DE THÈME INTERACTIF PYLONES / BARRIÈRE */
+        .theme-switch-btn {
+            background: linear-gradient(135deg, rgba(233, 38, 114, 0.2), rgba(13, 179, 211, 0.2));
+            border: 1px solid var(--pylones-pink);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .theme-switch-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(233, 38, 114, 0.5);
+        }
+
+        body.theme-barriere .theme-switch-btn {
+            background: rgba(184, 151, 88, 0.15);
+            border-color: var(--barriere-gold);
+            color: var(--barriere-gold);
         }
 
         .cart-trigger {
@@ -279,8 +345,8 @@
             justify-content: center;
             text-align: center;
             padding: 60px 20px;
-            background: radial-gradient(circle at center, rgba(30, 26, 20, 0.6) 0%, rgba(18, 18, 20, 0.95) 100%), url('hotel.png') center/cover no-repeat;
-            border-bottom: 1px solid var(--border-gold);
+            background: radial-gradient(circle at center, rgba(30, 26, 20, 0.5) 0%, rgba(18, 18, 20, 0.95) 100%), url('hotel.png') center/cover no-repeat;
+            border-bottom: 2px solid var(--pylones-pink);
         }
 
         .hero::before {
@@ -300,15 +366,16 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: rgba(0, 0, 0, 0.7);
-            border: 1px solid var(--border-gold);
+            background: rgba(0, 0, 0, 0.75);
+            border: 1px solid var(--pylones-yellow);
             padding: 6px 18px;
             border-radius: 30px;
             font-size: 0.82rem;
-            color: var(--barriere-gold);
+            color: var(--pylones-yellow);
             margin-bottom: 25px;
             letter-spacing: 2px;
             text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(250, 203, 17, 0.3);
         }
 
         .hero-title {
@@ -386,11 +453,12 @@
 
         .manifesto-card {
             background: var(--barriere-card);
-            border: 1px solid var(--border-gold);
+            border: 1px solid rgba(233, 38, 114, 0.4);
             padding: 40px;
             border-radius: 12px;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
         .manifesto-card::before {
@@ -398,17 +466,17 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 5px;
+            width: 6px;
             height: 100%;
-            background: linear-gradient(180deg, var(--pylones-orange), var(--pylones-pink), var(--pylones-cyan));
+            background: linear-gradient(180deg, var(--pylones-orange), var(--pylones-pink), var(--pylones-cyan), var(--pylones-yellow));
         }
 
         .manifesto-visual {
             position: relative;
             border-radius: 12px;
             overflow: hidden;
-            border: 1px solid var(--border-gold);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            border: 2px solid var(--pylones-orange);
+            box-shadow: 0 15px 35px rgba(232, 93, 38, 0.25);
             cursor: pointer;
         }
 
@@ -424,61 +492,15 @@
             transform: scale(1.03);
         }
 
-        /* SPOTLIGHTS & TRIPTYQUE CHECK-IN */
-        .spotlight-item {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 45px;
-            align-items: center;
-            margin-bottom: 70px;
-        }
-
-        .spotlight-item.reverse {
-            grid-template-columns: 0.9fr 1.1fr;
-        }
-
-        .spotlight-item.reverse .spotlight-media {
-            order: 2;
-        }
-
-        .spotlight-item.reverse .spotlight-text {
-            order: 1;
-        }
-
-        .spotlight-media {
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-gold);
+        /* ENCADRÉ CHECK-IN JACKPOT */
+        .checkin-card-container {
+            background: var(--barriere-card);
+            border: 2px solid var(--pylones-yellow);
+            border-radius: 16px;
+            padding: 45px 35px;
+            margin-top: 40px;
             position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-            cursor: pointer;
-        }
-
-        .spotlight-media img {
-            width: 100%;
-            height: 380px;
-            object-fit: cover;
-            display: block;
-            transition: var(--transition);
-        }
-
-        .spotlight-media:hover img {
-            transform: scale(1.04);
-        }
-
-        .spotlight-tag {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: rgba(18, 18, 20, 0.85);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--barriere-gold);
-            color: var(--barriere-gold);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
+            box-shadow: 0 10px 35px rgba(250, 203, 17, 0.15);
         }
 
         .checkin-triptych {
@@ -513,14 +535,71 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+            background: linear-gradient(0deg, rgba(0,0,0,0.92) 0%, transparent 100%);
             padding: 20px 15px 10px 15px;
             font-size: 0.82rem;
             font-weight: 600;
             color: #fff;
         }
 
-        /* CARTES DES CHAMBRES (ROGNAGE SOIGNEUX DU TEXTE D'ORIGINE) */
+        /* SPOTLIGHTS */
+        .spotlight-item {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 45px;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+
+        .spotlight-item.reverse {
+            grid-template-columns: 0.9fr 1.1fr;
+        }
+
+        .spotlight-item.reverse .spotlight-media {
+            order: 2;
+        }
+
+        .spotlight-item.reverse .spotlight-text {
+            order: 1;
+        }
+
+        .spotlight-media {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--pylones-cyan);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(13, 179, 211, 0.2);
+            cursor: pointer;
+        }
+
+        .spotlight-media img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .spotlight-media:hover img {
+            transform: scale(1.04);
+        }
+
+        .spotlight-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(18, 18, 20, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--pylones-cyan);
+            color: var(--pylones-cyan);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* CARTES DES CHAMBRES (ROGNAGE DU TEXTE D'ORIGINE) */
         .rooms-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -538,9 +617,9 @@
         }
 
         .room-card:hover {
-            border-color: var(--barriere-gold);
+            border-color: var(--pylones-pink);
             transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 15px 35px rgba(233, 38, 114, 0.25);
         }
 
         .room-real-photo {
@@ -569,7 +648,7 @@
             position: absolute;
             top: 15px;
             right: 15px;
-            background: rgba(18, 18, 20, 0.85);
+            background: rgba(18, 18, 20, 0.88);
             backdrop-filter: blur(8px);
             border: 1px solid var(--pylones-orange);
             color: #fff;
@@ -619,7 +698,7 @@
         .room-price {
             font-size: 1.4rem;
             font-weight: 800;
-            color: var(--barriere-gold);
+            color: var(--pylones-yellow);
         }
 
         .room-price span {
@@ -650,9 +729,9 @@
         }
 
         .filter-btn.active, .filter-btn:hover {
-            background: var(--barriere-gold);
-            color: var(--barriere-black);
-            border-color: var(--barriere-gold);
+            background: linear-gradient(135deg, var(--pylones-orange), var(--pylones-pink));
+            color: #fff;
+            border-color: var(--pylones-pink);
         }
 
         .gallery-grid {
@@ -667,7 +746,7 @@
             overflow: hidden;
             height: 260px;
             cursor: pointer;
-            border: 1px solid var(--border-light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .gallery-item img {
@@ -705,7 +784,7 @@
 
         .gallery-overlay span {
             font-size: 0.78rem;
-            color: var(--barriere-gold);
+            color: var(--pylones-yellow);
             text-transform: uppercase;
         }
 
@@ -730,6 +809,7 @@
         .product-card:hover {
             border-color: var(--pylones-pink);
             transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(233, 38, 114, 0.2);
         }
 
         .product-img-box {
@@ -771,22 +851,22 @@
 
         /* CASINO & JACKPOT */
         .casino-hero {
-            background: radial-gradient(circle, rgba(233,38,114,0.15) 0%, rgba(18,18,20,0.98) 70%), url('https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=1200&q=80') center/cover;
+            background: radial-gradient(circle, rgba(233,38,114,0.2) 0%, rgba(18,18,20,0.98) 70%), url('https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=1200&q=80') center/cover;
             padding: 60px 20px;
             border-radius: 16px;
-            border: 1px solid var(--border-gold);
+            border: 2px solid var(--pylones-pink);
             text-align: center;
             margin-bottom: 50px;
         }
 
         .slot-container {
-            background: linear-gradient(145deg, #1f1d18, #0e0e10);
-            border: 2px solid var(--barriere-gold);
+            background: linear-gradient(145deg, #1f1b24, #0e0e12);
+            border: 2px solid var(--pylones-yellow);
             border-radius: 16px;
             max-width: 680px;
             margin: 0 auto;
             padding: 35px 25px;
-            box-shadow: 0 10px 40px rgba(184, 151, 88, 0.2);
+            box-shadow: 0 10px 40px rgba(250, 203, 17, 0.25);
             text-align: center;
             position: relative;
         }
@@ -802,7 +882,7 @@
             width: 90px;
             height: 110px;
             background: #000;
-            border: 2px solid var(--barriere-gold);
+            border: 2px solid var(--pylones-orange);
             border-radius: 8px;
             font-size: 3.2rem;
             display: flex;
@@ -885,7 +965,7 @@
         .btn-ticket-action {
             background: #121214;
             color: #fff;
-            border: 1px solid var(--barriere-gold);
+            border: 1px solid var(--pylones-pink);
             padding: 8px 12px;
             font-size: 0.78rem;
             font-family: 'Montserrat', sans-serif;
@@ -942,13 +1022,13 @@
         }
 
         .price-row.total-row {
-            border-top: 1px solid var(--border-gold);
+            border-top: 1px solid var(--pylones-yellow);
             padding-top: 10px;
             margin-top: 8px;
             margin-bottom: 0;
             font-size: 1.15rem;
             font-weight: 800;
-            color: var(--barriere-gold);
+            color: var(--pylones-yellow);
         }
 
         /* MODALS */
@@ -970,7 +1050,7 @@
 
         .modal-card {
             background: var(--barriere-card);
-            border: 1px solid var(--border-gold);
+            border: 2px solid var(--pylones-pink);
             border-radius: 12px;
             max-width: 580px;
             width: 100%;
@@ -1000,7 +1080,7 @@
             max-width: 90vw;
             max-height: 85vh;
             border-radius: 8px;
-            border: 2px solid var(--border-gold);
+            border: 2px solid var(--pylones-yellow);
             object-fit: contain;
         }
 
@@ -1013,7 +1093,7 @@
             font-size: 0.85rem;
             font-weight: 600;
             margin-bottom: 6px;
-            color: var(--barriere-gold);
+            color: var(--pylones-yellow);
         }
 
         .form-input, .form-select {
@@ -1028,13 +1108,13 @@
 
         .form-input:focus, .form-select:focus {
             outline: none;
-            border-color: var(--barriere-gold);
+            border-color: var(--pylones-pink);
         }
 
         /* FOOTER */
         footer {
-            background: #0d0d0f;
-            border-top: 1px solid var(--border-gold);
+            background: #0b0a0e;
+            border-top: 1px solid var(--border-light);
             padding: 60px 5% 30px 5%;
             margin-top: auto;
         }
@@ -1047,7 +1127,7 @@
         }
 
         .footer-col h4 {
-            color: var(--barriere-gold);
+            color: var(--pylones-yellow);
             font-size: 1.1rem;
             margin-bottom: 18px;
         }
@@ -1068,7 +1148,7 @@
         }
 
         .footer-links a:hover {
-            color: #fff;
+            color: var(--pylones-pink);
             padding-left: 5px;
         }
 
@@ -1076,7 +1156,7 @@
             text-align: center;
             font-size: 0.8rem;
             color: #666;
-            border-top: 1px solid var(--border-light);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
             padding-top: 25px;
         }
 
@@ -1117,7 +1197,10 @@
         }
     </style>
 </head>
-<body>
+<body class="theme-pylones">
+
+    <!-- RUBAN ARC-EN-CIEL SIGNATURE PYLONES -->
+    <div class="pylones-rainbow-bar"></div>
 
     <!-- BANDEAU VIP -->
     <div class="top-bar">
@@ -1152,6 +1235,11 @@
         </ul>
 
         <div class="nav-actions">
+            <!-- SÉLECTEUR DE THÈME DYNAMIQUE -->
+            <button class="theme-switch-btn" id="themeSwitchBtn" onclick="toggleTheme()" title="Basculer entre Thème Pylones et Thème Barrière">
+                <i class="fa-solid fa-palette"></i> <span id="themeSwitchLabel">Thème Pop Pylones</span>
+            </button>
+
             <button class="cart-trigger" onclick="openCartModal()">
                 <i class="fa-solid fa-basket-shopping"></i>
                 <span class="cart-badge" id="cart-counter">0</span>
@@ -1210,7 +1298,7 @@
             </div>
 
             <!-- SECTION : LE CHECK-IN GAGNANT (.png) -->
-            <div style="background: var(--barriere-card); border: 2px solid var(--barriere-gold); border-radius: 16px; padding: 45px 35px; margin-top: 40px;">
+            <div class="checkin-card-container">
                 <div class="section-header" style="margin-bottom: 25px;">
                     <span class="section-tag"><i class="fa-solid fa-trophy"></i> Expérience Exclusive au Check-in</span>
                     <h2 class="section-title">Le Jackpot de Réception</h2>
@@ -1583,7 +1671,7 @@
                     </button>
                 </div>
 
-                <div id="slot-message" style="margin-top: 15px; font-weight: 700; min-height: 24px; color: var(--barriere-gold);"></div>
+                <div id="slot-message" style="margin-top: 15px; font-weight: 700; min-height: 24px; color: var(--pylones-yellow);"></div>
 
                 <!-- TICKET DE RÉDUCTION IMPRIMÉ DIRECTEMENT UTILISABLE -->
                 <div class="jackpot-ticket" id="printed-ticket">
@@ -1765,7 +1853,7 @@
         <div style="position:relative; text-align:center;" onclick="event.stopPropagation()">
             <button class="close-modal" onclick="closeModal('modal-lightbox')" style="top:-35px; right:0; color:#fff;"><i class="fa-solid fa-xmark"></i></button>
             <img src="" id="lightbox-target-img" class="lightbox-img" alt="Zoom photo">
-            <div id="lightbox-caption" style="margin-top: 10px; color: var(--barriere-gold); font-weight: 600;"></div>
+            <div id="lightbox-caption" style="margin-top: 10px; color: var(--pylones-yellow); font-weight: 600;"></div>
         </div>
     </div>
 
@@ -1802,10 +1890,10 @@
             <div class="footer-col">
                 <h4>Informations & Contact</h4>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">
-                    <i class="fa-solid fa-phone" style="color:var(--barriere-gold);"></i> +33 (0)1 42 68 55 00
+                    <i class="fa-solid fa-phone" style="color:var(--pylones-yellow);"></i> +33 (0)1 42 68 55 00
                 </p>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
-                    <i class="fa-solid fa-envelope" style="color:var(--barriere-gold);"></i> contact@pylones-barriere-hotel.com
+                    <i class="fa-solid fa-envelope" style="color:var(--pylones-yellow);"></i> contact@pylones-barriere-hotel.com
                 </p>
                 <button class="btn-gold" style="padding: 6px 14px; font-size: 0.78rem;" onclick="openBookingModal()">
                     Réserver en direct
@@ -1819,6 +1907,23 @@
 
     <!-- LOGIQUE JAVASCRIPT CONNECTÉE -->
     <script>
+        // GESTION DU THÈME INTERACTIF PYLONES POP VS BARRIÈRE PALACE
+        function toggleTheme() {
+            const body = document.body;
+            const label = document.getElementById('themeSwitchLabel');
+            
+            if (body.classList.contains('theme-pylones')) {
+                body.classList.remove('theme-pylones');
+                body.classList.add('theme-barriere');
+                label.textContent = "Thème Palace Barrière";
+            } else {
+                body.classList.remove('theme-barriere');
+                body.classList.add('theme-pylones');
+                label.textContent = "Thème Pop Pylones";
+            }
+        }
+
+        // ÉTAT GLOBAL DU SYSTÈME DE CODE PROMO
         let currentPromoCode = "POP-7842";
         let isBookingPromoApplied = false;
         let isCartPromoApplied = false;
