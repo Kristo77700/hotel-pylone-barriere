@@ -5,1021 +5,1703 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hôtel Pylones Paris & Casino Barrière | L'Art de Jouer</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            /* PYLONES OFFICIEL */
             --pylones-orange: #E85D26;
             --pylones-pink: #E92672;
             --pylones-yellow: #FACB11;
             --pylones-cyan: #0DB3D3;
-            
-            /* BARRIÈRE OFFICIEL */
+            --pylones-purple: #8B3A88;
             --barriere-gold: #B89758;
+            --barriere-gold-light: #D4AF37;
+            --barriere-gold-dark: #8C6D34;
             --barriere-black: #121214;
             --barriere-card: #1A1A1E;
+            --barriere-card-light: #24242A;
+            --text-light: #FFFFFF;
+            --text-muted: #A0A0A5;
+            --border-gold: rgba(184, 151, 88, 0.35);
+            --border-light: rgba(255, 255, 255, 0.08);
+            --transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Montserrat', sans-serif; background: #fff; color: #222; scroll-behavior: smooth; }
-
-        /* --- HEADER & NAVIGATION --- */
-        header {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: #ffffff; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 40px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        .dual-brand { display: flex; align-items: center; gap: 20px; cursor: pointer; }
-        
-        .barriere-logo-wrap { display: flex; flex-direction: column; align-items: center; line-height: 1; }
-        .barriere-b { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--barriere-gold); position: relative; font-weight: 700; }
-        .barriere-b::after { content: "✦"; font-size: 0.6rem; position: absolute; bottom: 2px; right: -7px; color: var(--barriere-gold); }
-        .barriere-name { font-size: 0.85rem; letter-spacing: 3px; color: #000; font-weight: 700; margin-top: 2px; }
-
-        .brand-divider { height: 32px; width: 1px; background-color: #ddd; }
-
-        .pylones-logo-wrap { display: flex; flex-direction: column; line-height: 1; }
-        .pylones-name { font-size: 1.6rem; font-style: italic; font-weight: 900; color: var(--pylones-orange); letter-spacing: 0.5px; text-transform: uppercase; }
-        .pylones-sub { font-size: 0.6rem; color: var(--pylones-orange); font-weight: 600; letter-spacing: 1px; margin-top: 1px; }
-
-        nav { display: flex; align-items: center; gap: 8px; }
-        nav button {
-            background: none; border: none; padding: 8px 14px; font-family: inherit;
-            font-size: 0.88rem; font-weight: 700; color: #444; border-radius: 20px;
-            cursor: pointer; transition: 0.25s; display: flex; align-items: center; gap: 7px;
-        }
-        nav button:hover { background-color: #f7f7f7; color: var(--pylones-orange); }
-        nav button.active { background-color: #FFF2EB; color: var(--pylones-orange); }
-        nav button.casino-link.active { background-color: #121214; color: var(--barriere-gold); }
-
-        .header-actions { display: flex; align-items: center; gap: 12px; }
-
-        .cart-btn {
-            background: #fff2eb; border: 2px solid var(--pylones-orange); color: var(--pylones-orange);
-            padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
-        }
-        .cart-badge { background: var(--pylones-pink); color: #fff; font-size: 0.75rem; padding: 2px 7px; border-radius: 50%; }
-
-        .btn-reservation {
-            background-color: var(--pylones-orange); color: white; padding: 11px 24px;
-            border-radius: 50px; font-weight: 800; border: none; cursor: pointer;
-            box-shadow: 0 4px 15px rgba(232, 93, 38, 0.35); transition: 0.3s;
-        }
-        .btn-reservation:hover { transform: translateY(-2px); background-color: #d04d1b; }
-
-        /* --- SYSTÈME DE PAGES (SPA) --- */
-        .page-view {
-            display: none;
-            margin-top: 72px;
-            animation: fadeIn 0.4s ease-in-out forwards;
-            min-height: 80vh;
-        }
-        .page-view.active { display: block; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--barriere-black);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
-        /* --- PAGE 1 : ACCUEIL & PARTENARIAT --- */
-        .hero-home {
-            min-height: 68vh; display: flex; position: relative;
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
         }
-        .hero-home-left {
-            flex: 1.2; background-color: #FFF9F6; padding: 60px 70px;
-            display: flex; flex-direction: column; justify-content: center;
-            background-image: 
-                radial-gradient(var(--pylones-yellow) 12px, transparent 13px),
-                radial-gradient(var(--pylones-pink) 10px, transparent 11px),
-                radial-gradient(var(--pylones-cyan) 8px, transparent 9px),
-                radial-gradient(var(--pylones-orange) 14px, transparent 15px);
-            background-size: 180px 180px, 140px 140px, 120px 120px, 200px 200px;
-            background-position: 20px 20px, 80px 40px, 130px 100px, 50px 120px;
-        }
-        .tag-pill {
-            background-color: var(--pylones-orange); color: white; font-weight: 800;
-            padding: 6px 18px; border-radius: 20px; display: inline-block; font-size: 0.82rem; margin-bottom: 18px; width: fit-content;
-        }
-        .hero-home-left h1 { font-size: 3.2rem; font-weight: 900; line-height: 1.15; color: #111; margin-bottom: 20px; }
-        .hero-home-left h1 span.orange { color: var(--pylones-orange); }
-        .hero-home-left p { font-size: 1.15rem; color: #555; max-width: 540px; line-height: 1.7; margin-bottom: 28px; }
 
-        .hero-home-right {
-            flex: 0.8; background: linear-gradient(rgba(18, 18, 20, 0.82), rgba(74, 14, 23, 0.88)), url('https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=1000&q=80') center/cover;
-            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-            padding: 50px; color: #fff; border-left: 6px solid var(--barriere-gold);
+        /* BANDEAU SUPÉRIEUR */
+        .top-bar {
+            background: linear-gradient(90deg, #0d0d0f 0%, #1a1712 50%, #0d0d0f 100%);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 8px 5%;
+            font-size: 0.82rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--barriere-gold);
+            letter-spacing: 0.5px;
         }
-        .hero-home-right h2 { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--barriere-gold); margin-bottom: 15px; }
 
-        /* SECTION NOUVEAU MANIFESTE & AFFICHE */
-        .section-poster-manifesto {
-            padding: 85px 50px;
-            background: linear-gradient(to bottom, #ffffff, #FFF9F6);
-            border-bottom: 1px solid #feebe3;
+        .top-bar-perks {
+            display: flex;
+            gap: 20px;
         }
-        .poster-wrapper {
-            max-width: 1200px;
-            margin: 0 auto;
+
+        .top-bar-perks span {
             display: flex;
             align-items: center;
-            gap: 60px;
-            flex-wrap: wrap;
+            gap: 6px;
         }
-        .poster-frame {
-            flex: 0.9;
-            min-width: 320px;
-            background: #111;
-            padding: 12px;
-            border-radius: 12px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.22);
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
-        .poster-frame:hover { transform: scale(1.02); }
-        .poster-frame img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 4px;
-        }
-        .poster-story { flex: 1.1; min-width: 320px; }
-        .poster-story h2 { font-size: 2.7rem; font-weight: 900; line-height: 1.2; margin-bottom: 20px; color: #111; }
-        .poster-story p { font-size: 1.05rem; color: #555; line-height: 1.8; margin-bottom: 20px; }
 
-        /* SECTION : LES ESPACES SIGNATURES (3 NOUVELLES IMAGES) */
-        .section-spaces {
-            padding: 80px 50px;
-            background: #ffffff;
-            max-width: 1300px;
-            margin: 0 auto;
+        .top-bar-perks i {
+            color: var(--pylones-yellow);
         }
-        .spaces-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(18, 18, 20, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .space-card {
-            background: #fff;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 2px solid #f2f2f2;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-            transition: transform 0.3s;
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
             cursor: pointer;
+            text-decoration: none;
         }
-        .space-card:hover { transform: translateY(-6px); }
-        .space-card-img {
-            height: 250px;
-            overflow: hidden;
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-pylones {
+            background: linear-gradient(45deg, var(--pylones-orange), var(--pylones-pink), var(--pylones-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+
+        .logo-barriere {
+            color: var(--barriere-gold);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.68rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #d1d1d6;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
             position: relative;
         }
-        .space-card-img img {
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+            background: rgba(184, 151, 88, 0.15);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 14px;
+            right: 14px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--pylones-orange), var(--barriere-gold));
+            border-radius: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-trigger {
+            background: var(--barriere-card);
+            border: 1px solid var(--border-gold);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .cart-trigger:hover {
+            border-color: var(--pylones-orange);
+            color: var(--pylones-orange);
+        }
+
+        .cart-badge {
+            background: var(--pylones-pink);
+            color: white;
+            font-size: 0.72rem;
+            padding: 2px 7px;
+            border-radius: 12px;
+            font-weight: 800;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--barriere-gold), var(--barriere-gold-dark));
+            color: #121214;
+            font-weight: 700;
+            padding: 10px 22px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #dfbc77, var(--barriere-gold));
+            box-shadow: 0 4px 15px rgba(184, 151, 88, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn-pop {
+            background: linear-gradient(135deg, var(--pylones-orange), var(--pylones-pink));
+            color: #ffffff;
+            font-weight: 700;
+            padding: 10px 22px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-pop:hover {
+            box-shadow: 0 4px 18px rgba(233, 38, 114, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* CONTROLLER DU ROUTEUR SPA */
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            flex: 1;
+        }
+
+        .page-view.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            background: radial-gradient(circle at center, rgba(30, 26, 20, 0.6) 0%, rgba(18, 18, 20, 0.95) 100%), url('hotel.png') center/cover no-repeat;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(18,18,20,0.5) 0%, rgba(18,18,20,0.85) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 950px;
+            z-index: 2;
+        }
+
+        .collab-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--border-gold);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            color: var(--barriere-gold);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero-title .pop-text {
+            background: linear-gradient(45deg, var(--pylones-yellow), var(--pylones-orange), var(--pylones-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #d8d8de;
+            margin-bottom: 35px;
+            font-weight: 400;
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* EN-TÊTES DE SECTION */
+        .section-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 50px auto;
+        }
+
+        .section-tag {
+            color: var(--pylones-orange);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        /* MANIFESTE / COLLABORATION */
+        .manifesto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+
+        .manifesto-card {
+            background: var(--barriere-card);
+            border: 1px solid var(--border-gold);
+            padding: 40px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .manifesto-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--pylones-orange), var(--pylones-pink), var(--pylones-cyan));
+        }
+
+        .manifesto-visual {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+
+        .manifesto-visual img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s;
+            display: block;
+            transition: transform 0.6s ease;
         }
-        .space-card:hover .space-card-img img { transform: scale(1.06); }
-        .space-card-body { padding: 25px; }
-        .space-card-body h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; color: #111; }
-        .space-card-body p { font-size: 0.95rem; color: #666; line-height: 1.6; }
 
-        /* SECTION GENÈSE DU PARTENARIAT */
-        .section-why {
-            padding: 80px 50px; background: #FFF9F6; border-top: 1px solid #feebe3;
+        .manifesto-visual:hover img {
+            transform: scale(1.03);
         }
-        .section-header-center { text-align: center; max-width: 800px; margin: 0 auto 50px; }
-        .section-header-center h2 { font-size: 2.6rem; font-weight: 900; color: #111; margin-bottom: 15px; }
-        .section-header-center p { font-size: 1.1rem; color: #666; line-height: 1.6; }
 
-        .why-cards-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1250px; margin: 0 auto;
+        /* SPOTLIGHTS & TRIPTYQUE CHECK-IN */
+        .spotlight-item {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 45px;
+            align-items: center;
+            margin-bottom: 70px;
         }
-        .why-card {
-            background: #ffffff; border: 2px solid #feebe3; border-radius: 20px; padding: 35px 30px;
-            transition: 0.3s; position: relative; overflow: hidden;
-        }
-        .why-card:hover { transform: translateY(-5px); border-color: var(--pylones-orange); }
-        .why-icon {
-            width: 60px; height: 60px; border-radius: 15px; background: #FFF2EB;
-            display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
-            color: var(--pylones-orange); box-shadow: 0 8px 20px rgba(232, 93, 38, 0.15); margin-bottom: 20px;
-        }
-        .why-card h3 { font-size: 1.4rem; font-weight: 800; color: #111; margin-bottom: 12px; }
-        .why-card p { font-size: 0.98rem; color: #666; line-height: 1.6; }
 
-        /* EXCLUSIVITÉS DU SÉJOUR */
-        .section-exclusives {
-            padding: 80px 50px; max-width: 1250px; margin: 0 auto;
+        .spotlight-item.reverse {
+            grid-template-columns: 0.9fr 1.1fr;
         }
-        .exclusive-banner {
-            background: linear-gradient(135deg, #121214 0%, #201e1c 100%);
-            border: 3px solid var(--barriere-gold); border-radius: 25px; padding: 45px 50px; color: #fff;
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px;
-        }
-        .exclusive-item { display: flex; gap: 18px; align-items: flex-start; }
-        .exclusive-item i { font-size: 2.2rem; color: var(--barriere-gold); }
-        .exclusive-item h4 { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
-        .exclusive-item p { font-size: 0.88rem; color: #aaa; line-height: 1.5; }
 
-        /* --- PAGE 2 : LES CHAMBRES --- */
-        .section-pylones { padding: 60px 50px 90px; background-color: #ffffff; }
-        .grid-chambres { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 35px; max-width: 1250px; margin: 0 auto; }
-        .chambre-card {
-            border-radius: 20px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.07);
-            overflow: hidden; border: 2px solid #f0f0f0; display: flex; flex-direction: column;
-            transition: transform 0.3s;
+        .spotlight-item.reverse .spotlight-media {
+            order: 2;
         }
-        .chambre-card:hover { transform: translateY(-5px); }
 
-        /* CADRAGE PARFAIT SANS TEXTE DU BAS */
+        .spotlight-item.reverse .spotlight-text {
+            order: 1;
+        }
+
+        .spotlight-media {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            cursor: pointer;
+        }
+
+        .spotlight-media img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .spotlight-media:hover img {
+            transform: scale(1.04);
+        }
+
+        .spotlight-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(18, 18, 20, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--barriere-gold);
+            color: var(--barriere-gold);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .checkin-triptych {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .checkin-thumb {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            cursor: pointer;
+            height: 280px;
+        }
+
+        .checkin-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .checkin-thumb:hover img {
+            transform: scale(1.05);
+        }
+
+        .checkin-thumb-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+            padding: 20px 15px 10px 15px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* CARTES DES CHAMBRES (ROGNAGE SOIGNEUX DU TEXTE D'ORIGINE) */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 30px;
+        }
+
+        .room-card {
+            background: var(--barriere-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-card:hover {
+            border-color: var(--barriere-gold);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
         .room-real-photo {
             height: 425px;
             width: 100%;
             background-image: url('chambres.png');
-            background-size: 301% 114%;
             background-repeat: no-repeat;
-            border-bottom: 4px solid var(--pylones-orange);
-            background-color: #eee;
-        }
-        .photo-lunettes { background-position: 0% 0%; }
-        .photo-bienvenue { background-position: 50% 0%; }
-        .photo-bulle { background-position: 100% 0%; }
-
-        .chambre-body { padding: 30px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .chambre-body h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; color: #111; }
-        .chambre-price-tag { font-size: 1.25rem; font-weight: 900; color: var(--pylones-orange); margin-bottom: 12px; }
-
-        .chambre-features { list-style: none; margin: 10px 0 18px; }
-        .chambre-features li { font-size: 0.95rem; color: #555; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
-        .chambre-features li i { color: var(--pylones-orange); font-size: 1rem; }
-
-        .goodies-included {
-            background-color: #FFF2EB; border-left: 4px solid var(--pylones-orange);
-            padding: 12px 15px; border-radius: 6px; font-size: 0.85rem; font-weight: 700;
-            color: var(--pylones-orange); margin-bottom: 20px;
+            background-size: 301% 114%;
+            position: relative;
+            cursor: pointer;
         }
 
-        /* --- PAGE 3 : GALERIE PHOTOS & VISUELS --- */
-        .section-galerie { padding: 60px 50px 90px; max-width: 1250px; margin: 0 auto; }
-        .gallery-filters { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
-        .filter-btn {
-            background: #f2f2f2; border: none; padding: 10px 22px; border-radius: 30px;
-            font-weight: 700; cursor: pointer; transition: 0.3s;
-        }
-        .filter-btn.active, .filter-btn:hover { background: var(--pylones-orange); color: white; }
-
-        .gallery-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 25px;
-        }
-        .gallery-item {
-            position: relative; border-radius: 18px; overflow: hidden; height: 320px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08); cursor: pointer;
-        }
-        .gallery-item img {
-            width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s;
-        }
-        .gallery-item:hover img { transform: scale(1.06); }
-        .gallery-caption {
-            position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.85));
-            color: white; padding: 25px 20px 15px; font-weight: 700; font-size: 1.05rem;
+        .photo-lunettes {
+            background-position: 0% 0%;
         }
 
-        /* --- PAGE 4 : BOUTIQUE PYLONES --- */
-        .section-boutique { padding: 60px 50px 90px; max-width: 1250px; margin: 0 auto; }
-        .shop-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px; margin-top: 30px;
-        }
-        .shop-item {
-            border: 2px solid #fff2eb; border-radius: 15px; padding: 25px 20px; text-align: center;
-            background: #fff; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between;
-        }
-        .shop-item:hover { border-color: var(--pylones-orange); transform: translateY(-5px); }
-        .shop-item i { font-size: 3.5rem; margin: 15px 0; color: var(--pylones-pink); }
-        .shop-item img.poster-mini { width: 110px; height: auto; margin: 10px auto; border-radius: 6px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
-        .btn-add-cart {
-            margin-top: 15px; background: var(--pylones-orange); color: #fff; border: none;
-            padding: 10px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; width: 100%;
+        .photo-bienvenue {
+            background-position: 50% 0%;
         }
 
-        /* --- PAGE 5 : LE CASINO BARRIÈRE --- */
-        .section-barriere {
-            background-color: var(--barriere-black); padding: 70px 50px 100px; color: white; border-top: 5px solid var(--barriere-gold);
+        .photo-bulle {
+            background-position: 100% 0%;
         }
-        .barriere-header { text-align: center; max-width: 800px; margin: 0 auto 50px; }
-        .barriere-header h2 {
-            font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--barriere-gold);
-            letter-spacing: 2px; margin-bottom: 12px; text-transform: uppercase;
-        }
-        .barriere-header p { color: #aaa; font-size: 1.1rem; font-style: italic; }
 
-        .grid-casino { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; max-width: 1250px; margin: 0 auto; }
-        .casino-card {
-            background-color: var(--barriere-card); border: 1px solid rgba(184, 151, 88, 0.3);
-            border-radius: 12px; overflow: hidden; transition: 0.3s;
-        }
-        .casino-card:hover { border-color: var(--barriere-gold); transform: translateY(-5px); }
-        .casino-card img { width: 100%; height: 230px; object-fit: cover; }
-        .casino-card-body { padding: 25px; }
-        .casino-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--barriere-gold); margin-bottom: 12px; }
-        .casino-card-body p { color: #bbb; font-size: 0.95rem; line-height: 1.6; }
-
-        /* FEATURE MACHINE A PINCE CASINO */
-        .claw-feature-box {
-            background: linear-gradient(135deg, #1c1b1f 0%, #111114 100%);
-            border: 2px solid var(--barriere-gold);
+        .room-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(18, 18, 20, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--pylones-orange);
+            color: #fff;
+            padding: 5px 12px;
             border-radius: 20px;
-            max-width: 1250px;
-            margin: 60px auto 0;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .room-details {
+            padding: 28px;
             display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .room-title {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .room-specs {
+            display: flex;
+            gap: 15px;
+            font-size: 0.82rem;
+            color: var(--barriere-gold);
+            margin-bottom: 15px;
+        }
+
+        .room-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .room-price-row {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            overflow: hidden;
+            border-top: 1px solid var(--border-light);
+            padding-top: 18px;
+            margin-top: auto;
+        }
+
+        .room-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--barriere-gold);
+        }
+
+        .room-price span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* GALERIE */
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
             flex-wrap: wrap;
         }
-        .claw-img-wrap { flex: 1.1; min-width: 320px; height: 380px; }
-        .claw-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-        .claw-text-wrap { flex: 1; min-width: 320px; padding: 40px; }
-        .claw-text-wrap h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--barriere-gold); margin-bottom: 15px; }
-        .claw-text-wrap p { color: #ccc; font-size: 1rem; line-height: 1.7; margin-bottom: 20px; }
 
-        /* MACHINE À SOUS INTERACTIVE */
-        .slot-machine-container {
-            background: linear-gradient(145deg, #1f1f26, #141418); border: 3px solid var(--barriere-gold);
-            border-radius: 20px; max-width: 700px; margin: 60px auto 0; padding: 35px; text-align: center;
+        .filter-btn {
+            background: var(--barriere-card);
+            border: 1px solid var(--border-light);
+            color: #ccc;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--barriere-gold);
+            color: var(--barriere-black);
+            border-color: var(--barriere-gold);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 260px;
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 18px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .gallery-overlay span {
+            font-size: 0.78rem;
+            color: var(--barriere-gold);
+            text-transform: uppercase;
+        }
+
+        /* BOUTIQUE */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--barriere-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            border-color: var(--pylones-pink);
+            transform: translateY(-5px);
+        }
+
+        .product-img-box {
+            height: 220px;
+            background: #141416;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-img-box img {
+            max-height: 90%;
+            max-width: 90%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-img-box img {
+            transform: scale(1.06);
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--pylones-yellow);
+            margin-bottom: 15px;
+        }
+
+        /* CASINO & JACKPOT */
+        .casino-hero {
+            background: radial-gradient(circle, rgba(233,38,114,0.15) 0%, rgba(18,18,20,0.98) 70%), url('https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=1200&q=80') center/cover;
+            padding: 60px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-gold);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .slot-container {
+            background: linear-gradient(145deg, #1f1d18, #0e0e10);
+            border: 2px solid var(--barriere-gold);
+            border-radius: 16px;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 35px 25px;
             box-shadow: 0 10px 40px rgba(184, 151, 88, 0.2);
-        }
-        .slot-display {
-            background: #000; border: 3px solid var(--barriere-gold); border-radius: 12px;
-            display: flex; justify-content: space-around; padding: 25px 10px; margin: 20px 0;
-        }
-        .slot-reel {
-            background: #fff; width: 110px; height: 110px; border-radius: 12px;
-            display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
-        }
-        .btn-spin {
-            background: linear-gradient(to bottom, #d4af37, #aa8222); color: #000;
-            border: none; padding: 14px 40px; font-size: 1.15rem; font-weight: 900;
-            border-radius: 30px; cursor: pointer; transition: 0.2s;
-        }
-        .btn-spin:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        /* --- MODALS & NOTIFS --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.75); backdrop-filter: blur(5px);
-            z-index: 2000; display: none; align-items: center; justify-content: center;
-        }
-        .modal-content {
-            background: white; border-radius: 20px; padding: 35px; width: 90%; max-width: 520px;
-            position: relative; box-shadow: 0 15px 40px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto;
-        }
-        .modal-close { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; border: none; background: none; }
-
-        #toast {
-            position: fixed; bottom: 30px; right: 30px; background: #222; color: #fff;
-            padding: 15px 25px; border-radius: 10px; font-weight: 700; z-index: 3000;
-            display: none; box-shadow: 0 5px 20px rgba(0,0,0,0.3); border-left: 5px solid var(--pylones-orange);
+            text-align: center;
+            position: relative;
         }
 
+        .slot-reels {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .reel {
+            width: 90px;
+            height: 110px;
+            background: #000;
+            border: 2px solid var(--barriere-gold);
+            border-radius: 8px;
+            font-size: 3.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .reel.spinning {
+            animation: reelSpin 0.15s infinite;
+        }
+
+        @keyframes reelSpin {
+            0% { transform: translateY(-5px); }
+            50% { transform: translateY(5px); }
+            100% { transform: translateY(-5px); }
+        }
+
+        /* TICKET IMPRIMÉ SIMULÉ */
+        .jackpot-ticket {
+            display: none;
+            background: #ffffff;
+            color: #121214;
+            max-width: 320px;
+            margin: 25px auto 0 auto;
+            padding: 20px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            border-top: 6px dashed #121214;
+            border-bottom: 6px dashed #121214;
+            animation: printTicket 0.6s ease forwards;
+        }
+
+        @keyframes printTicket {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .jackpot-ticket h4 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--pylones-pink);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .jackpot-ticket .qr-box {
+            margin: 12px auto;
+            width: 90px;
+            height: 90px;
+            background: #eee;
+            border: 2px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #121214;
+        }
+
+        /* MODALS (RÉSERVATION, PANIER, LIGHTBOX) */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--barriere-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            max-width: 580px;
+            width: 100%;
+            padding: 35px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: #fff;
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 8px;
+            border: 2px solid var(--border-gold);
+            object-fit: contain;
+        }
+
+        /* FORMULAIRES */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--barriere-gold);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 14px;
+            background: #121214;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            color: #fff;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--barriere-gold);
+        }
+
+        /* FOOTER */
         footer {
-            background-color: #0d0d0e; padding: 50px 20px 30px; color: #888; text-align: center; border-top: 1px solid #222;
+            background: #0d0d0f;
+            border-top: 1px solid var(--border-gold);
+            padding: 60px 5% 30px 5%;
+            margin-top: auto;
         }
-        .footer-logos { display: flex; justify-content: center; align-items: center; gap: 30px; margin-bottom: 25px; }
 
-        @media (max-width: 900px) {
-            header { padding: 12px 20px; }
-            nav { display: none; }
-            .hero-home { flex-direction: column; }
-            .hero-home-left, .hero-home-right { padding: 40px 25px; }
-            .room-real-photo { height: 340px; }
-            .poster-wrapper { flex-direction: column; }
-            .claw-feature-box { flex-direction: column; }
-            .claw-img-wrap { height: 260px; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--barriere-gold);
+            font-size: 1.1rem;
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid var(--border-light);
+            padding-top: 25px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .manifesto-grid, .spotlight-item, .spotlight-item.reverse {
+                grid-template-columns: 1fr;
+            }
+            .spotlight-item.reverse .spotlight-media {
+                order: 1;
+            }
+            .spotlight-item.reverse .spotlight-text {
+                order: 2;
+            }
+            .checkin-triptych {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div id="toast">Notification</div>
+    <!-- BANDEAU VIP -->
+    <div class="top-bar">
+        <div class="top-bar-perks">
+            <span><i class="fa-solid fa-gift"></i> 1 Tirage Jackpot Offert au Check-in</span>
+            <span><i class="fa-solid fa-gem"></i> Accès VIP Casino Barrière</span>
+        </div>
+        <div>
+            <span>136 Boulevard Haussmann, 75008 Paris &bull; Conciergerie 24/7</span>
+        </div>
+    </div>
 
-    <!-- HEADER OFFICIEL & NAV MULTI-PAGES -->
+    <!-- HEADER / NAVIGATION PRINCIPALE -->
     <header>
-        <div class="dual-brand" onclick="navigateTo('home')">
-            <div class="barriere-logo-wrap">
-                <span class="barriere-b">B</span>
-                <span class="barriere-name">BARRIÈRE</span>
-            </div>
-            <div class="brand-divider"></div>
-            <div class="pylones-logo-wrap">
-                <span class="pylones-name">PYLONES</span>
-                <span class="pylones-sub">créateur de sourires</span>
+        <div class="brand-logo" onclick="navigateTo('page-home')">
+            <div class="logo-text">
+                <div class="logo-title">
+                    <span class="logo-pylones">PYLONES</span>
+                    <span style="font-weight:300; color:#555;">&times;</span>
+                    <span class="logo-barriere">BARRIÈRE</span>
+                </div>
+                <span class="logo-subtitle">Hôtel 5 Étoiles &bull; Paris Haussmann</span>
             </div>
         </div>
 
-        <nav>
-            <button id="nav-home" class="active" onclick="navigateTo('home')"><i class="fa-solid fa-house"></i> Accueil</button>
-            <button id="nav-chambres" onclick="navigateTo('chambres')"><i class="fa-solid fa-bed"></i> Les Chambres</button>
-            <button id="nav-galerie" onclick="navigateTo('galerie')"><i class="fa-solid fa-camera-retro"></i> Galerie Photos</button>
-            <button id="nav-boutique" onclick="navigateTo('boutique')"><i class="fa-solid fa-shop"></i> Boutique</button>
-            <button id="nav-casino" class="casino-link" onclick="navigateTo('casino')"><i class="fa-solid fa-crown"></i> Le Casino</button>
-        </nav>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-item active" onclick="navigateTo('page-home')"><i class="fa-solid fa-house"></i> Accueil</a></li>
+            <li><a href="#" class="nav-item" onclick="navigateTo('page-chambres')"><i class="fa-solid fa-bed"></i> Les Chambres</a></li>
+            <li><a href="#" class="nav-item" onclick="navigateTo('page-galerie')"><i class="fa-solid fa-images"></i> Galerie</a></li>
+            <li><a href="#" class="nav-item" onclick="navigateTo('page-boutique')"><i class="fa-solid fa-bag-shopping"></i> Boutique</a></li>
+            <li><a href="#" class="nav-item" onclick="navigateTo('page-casino')"><i class="fa-solid fa-dice"></i> Le Casino</a></li>
+        </ul>
 
-        <div class="header-actions">
-            <button class="cart-btn" onclick="openCart()">
+        <div class="nav-actions">
+            <button class="cart-trigger" onclick="openCartModal()">
                 <i class="fa-solid fa-basket-shopping"></i>
-                <span class="cart-badge" id="cart-count">0</span>
+                <span class="cart-badge" id="cart-counter">0</span>
             </button>
-            <button class="btn-reservation" onclick="openBookingModal()">Réserver</button>
+            <button class="btn-gold" onclick="openBookingModal()">
+                <i class="fa-solid fa-calendar-check"></i> Réserver
+            </button>
         </div>
     </header>
 
     <!-- ========================================== -->
-    <!-- PAGE 1 : ACCUEIL, HISTOIRE & EXCLUSIVITÉS -->
+    <!-- 1. PAGE ACCUEIL (HOME)                      -->
     <!-- ========================================== -->
-    <div id="page-home" class="page-view active">
-        <!-- HERO PRINCIPAL -->
-        <section class="hero-home">
-            <div class="hero-home-left">
-                <span class="tag-pill">L'Art de Jouer • 2025</span>
-                <h1>L'Hôtel <span class="orange">Pylones</span> & Casino <span style="font-family:'Playfair Display', serif; color: var(--barriere-gold);">Barrière</span></h1>
-                <p>
-                    L’alliance audacieuse du design le plus joyeux de Paris et de la haute tradition hôtelière de Barrière. Une parenthèse colorée, ludique et palpitante en plein cœur de la capitale.
+    <main id="page-home" class="page-view active">
+        
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="collab-badge">
+                    <i class="fa-solid fa-sparkles"></i> L'Art de Vivre & L'Art de Jouer
+                </div>
+                <h1 class="hero-title">Quand l'Élégance Parisienne Rencontre la <span class="pop-text">Folie Pop</span></h1>
+                <p class="hero-subtitle">
+                    L'audace colorée de la maison <strong>Pylones</strong> fusionne avec le prestige légendaire des établissements <strong>Barrière</strong> pour une expérience hôtelière 5 étoiles inédite au cœur de Paris.
                 </p>
-                <div style="display:flex; gap:15px; flex-wrap:wrap;">
-                    <button class="btn-reservation" onclick="navigateTo('chambres')">Explorer les Chambres</button>
-                    <button style="background:#fff; border:2px solid #ddd; padding:11px 22px; border-radius:50px; font-weight:800; cursor:pointer;" onclick="navigateTo('galerie')">Voir la Galerie <i class="fa-solid fa-arrow-right"></i></button>
+                <div class="hero-buttons">
+                    <button class="btn-pop" onclick="navigateTo('page-chambres')">
+                        <i class="fa-solid fa-door-open"></i> Découvrir les Chambres
+                    </button>
+                    <button class="btn-gold" onclick="navigateTo('page-casino')">
+                        <i class="fa-solid fa-dice-five"></i> Espace Casino & Jeux
+                    </button>
                 </div>
-            </div>
-            <div class="hero-home-right">
-                <h2>L'Émotion du Jeu</h2>
-                <p>Au rez-de-chaussée de l'hôtel, poussez les portes capitonnées de notre Casino : Roulette, Blackjack, VIP Lounge et jackpots étincelants.</p>
-                <button style="margin-top:20px; background:var(--barriere-gold); color:#111; font-weight:900; border:none; padding:12px 28px; border-radius:30px; cursor:pointer;" onclick="navigateTo('casino')">Découvrir le Casino</button>
             </div>
         </section>
 
-        <!-- SECTION : LE MANIFESTE ARTISTIQUE & L'AFFICHE COLLABORATIVE -->
-        <section class="section-poster-manifesto">
-            <div class="poster-wrapper">
-                <div class="poster-frame" onclick="openPhotoModal('affiche.jpg', 'Affiche Officielle PYLONES × BARRIÈRE : L\'Art de Jouer')">
-                    <img src="affiche.jpg" alt="Affiche Officielle Pylones x Barriere - L'Art de Jouer">
-                </div>
-                <div class="poster-story">
-                    <span class="tag-pill">L'IDENTITÉ VISUELLE</span>
-                    <h2>L'Art de Jouer : Quand le « B » s'habille de Couleurs</h2>
-                    <p>
-                        Pour sceller cette union inédite, les ateliers de création Pylones ont rhabillé le majestueux <strong>« B » emblématique de la maison Barrière</strong> d'un patchwork vibrant : mosaïques azurées, damiers pop, pétales dorés et le célèbre petit ours arlequin.
+        <!-- MANIFESTE DU PARTENARIAT -->
+        <section class="container">
+            <div class="manifesto-grid">
+                <div class="manifesto-card">
+                    <span class="section-tag">Une Rencontre Unique</span>
+                    <h2 class="section-title">Pourquoi Pylones &times; Barrière ?</h2>
+                    <p style="color: #ccc; margin-bottom: 18px;">
+                        Depuis plus de 35 ans, <strong>Pylones</strong> réenchante les objets du quotidien par des silhouettes pop, espiègles et festives. De son côté, le groupe <strong>Barrière</strong> incarne depuis plus d'un siècle l'excellence de l'hospitalité et du jeu à la française.
                     </p>
-                    <p>
-                        Cette œuvre originale résume toute la promesse du lieu : un luxe décomplexé, où le jeu redevient une fête et où chaque instant passé dans notre hôtel est une étincelle de joie.
+                    <p style="color: var(--text-muted); margin-bottom: 25px;">
+                        Ensemble, nous avons créé un hôtel-galerie où le design devient un jeu, et le séjour une œuvre d'art jubilatoire.
                     </p>
-                    <div style="display:flex; gap:15px; align-items:center; margin-top:25px;">
-                        <button class="btn-reservation" onclick="addToCart('Affiche Collector Encadrée L\'Art de Jouer', 49)">Commander l'Affiche (49 €)</button>
-                        <button style="background:transparent; border:none; color:var(--pylones-orange); font-weight:800; cursor:pointer;" onclick="openPhotoModal('affiche.jpg', 'L\'Art de Jouer - Pylones x Barrière')"><i class="fa-solid fa-expand"></i> Voir en grand</button>
+                    <button class="btn-gold" onclick="openPhotoModal('affiche.jpg', 'Affiche Officielle : L\'Art de Jouer')">
+                        <i class="fa-solid fa-expand"></i> Voir l'Affiche Officielle
+                    </button>
+                </div>
+                <div class="manifesto-visual" onclick="openPhotoModal('affiche.jpg', 'Affiche Officielle : L\'Art de Jouer')">
+                    <img src="affiche.jpg" alt="Affiche Officielle Pylones Barriere L'Art de Jouer">
+                </div>
+            </div>
+
+            <!-- SECTION : LE CHECK-IN GAGNANT -->
+            <div style="background: var(--barriere-card); border: 2px solid var(--barriere-gold); border-radius: 16px; padding: 45px 35px; margin-top: 40px;">
+                <div class="section-header" style="margin-bottom: 25px;">
+                    <span class="section-tag"><i class="fa-solid fa-trophy"></i> Expérience Exclusive au Check-in</span>
+                    <h2 class="section-title">Le Jackpot de Réception</h2>
+                    <p class="section-desc">
+                        Dès votre arrivée à l'hôtel, actionnez la machine à sous officielle intégrée au comptoir d'accueil. Chaque séjour commence par un tirage gagnant !
+                    </p>
+                </div>
+
+                <div class="checkin-triptych">
+                    <div class="checkin-thumb" onclick="openPhotoModal('jackpot-reception.jpg', 'Le Grand Jeu Jackpot d\'Accueil Pylones × Barrière')">
+                        <img src="jackpot-reception.jpg" alt="Jackpot de Réception Pylones Barrière">
+                        <div class="checkin-thumb-label">
+                            <i class="fa-solid fa-star" style="color:var(--pylones-yellow)"></i> Le Comptoir d'Accueil & Grand Jeu
+                        </div>
+                    </div>
+                    <div class="checkin-thumb" onclick="openPhotoModal('checkin-vintage.jpg', 'Client actionnant le Jackpot mécanique au Check-in')">
+                        <img src="checkin-vintage.jpg" alt="Client jouant au Jackpot Check-in">
+                        <div class="checkin-thumb-label">
+                            <i class="fa-solid fa-hand-holding-dollar" style="color:var(--pylones-orange)"></i> Le Tirage Gagnant à l'Arrivée
+                        </div>
+                    </div>
+                    <div class="checkin-thumb" onclick="openPhotoModal('checkin-digital.jpg', 'Borne Digitale Interactive Pylones')">
+                        <img src="checkin-digital.jpg" alt="Borne Digitale Tactile Pylones">
+                        <div class="checkin-thumb-label">
+                            <i class="fa-solid fa-mobile-screen-button" style="color:var(--pylones-cyan)"></i> Borne Digitale & Motifs Pylones
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin-top: 25px;">
+                    <button class="btn-pop" onclick="navigateTo('page-casino')">
+                        <i class="fa-solid fa-gamepad"></i> Tester la Machine à Sous Virtuelle
+                    </button>
+                </div>
+            </div>
+
+            <!-- ESPACES DU LOBBY ET DES BAINS -->
+            <div style="margin-top: 80px;">
+                <div class="spotlight-item">
+                    <div class="spotlight-media" onclick="openPhotoModal('lobby.jpg', 'Le Grand Lobby Bocca Pop')">
+                        <span class="spotlight-tag"><i class="fa-solid fa-couch"></i> Le Lobby</span>
+                        <img src="lobby.jpg" alt="Grand Lobby Bocca Pop Pylones Barriere">
+                    </div>
+                    <div class="spotlight-text">
+                        <span class="section-tag">Espace Signature</span>
+                        <h3 class="section-title" style="font-size: 2rem;">Le Grand Lobby « Bocca Pop »</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">
+                            Installez-vous dans le célèbre canapé lèvres rouge carmin, sous des lustres sculptés et des fresques d'art contemporain. Notre équipe de conciergerie 5 étoiles vous accueille dans un univers vibrant et chaleureux.
+                        </p>
+                        <button class="btn-gold" onclick="navigateTo('page-galerie')">Explorer la Galerie</button>
+                    </div>
+                </div>
+
+                <div class="spotlight-item reverse">
+                    <div class="spotlight-media" onclick="openPhotoModal('bains.jpg', 'Les Bains Acidulés & Miroirs Pop')">
+                        <span class="spotlight-tag"><i class="fa-solid fa-bath"></i> Espace Bien-Être</span>
+                        <img src="bains.jpg" alt="Bains Acidulés et Miroirs Pop">
+                    </div>
+                    <div class="spotlight-text">
+                        <span class="section-tag">Détente & Couleurs</span>
+                        <h3 class="section-title" style="font-size: 2rem;">Les Bains Écarlates</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">
+                            Baignoires îlots carmin, miroirs ronds aux teintes acidulées et produits d'accueil exclusifs Pylones. Chaque salle de bain est pensée comme une parenthèse sensorielle énergisante.
+                        </p>
+                        <button class="btn-pop" onclick="navigateTo('page-chambres')">Voir les Chambres</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- NOUVELLE SECTION : LES ESPACES SIGNATURES -->
-        <section class="section-spaces">
-            <div class="section-header-center">
-                <span class="tag-pill">EXPÉRIENCE IMMERSIVE</span>
-                <h2>Des Espaces Conçus Pour Émerveiller</h2>
-                <p>Découvrez la fusion magique entre l'architecture haussmannienne, l'élégance Barrière et la fantaisie colorée Pylones.</p>
-            </div>
-
-            <div class="spaces-grid">
-                <!-- CARTE 1 : LOBBY -->
-                <div class="space-card" onclick="openPhotoModal('lobby.jpg', 'Le Grand Lobby Pop & Réception Pylones x Barrière')">
-                    <div class="space-card-img">
-                        <img src="lobby.jpg" alt="Grand Lobby Pylones Barriere">
-                    </div>
-                    <div class="space-card-body">
-                        <h3>Le Grand Lobby « Bocca Pop »</h3>
-                        <p>Accueil sous une cascade de suspensions florales lumineuses, canapé lèvres géant, sculptures d'art et desk multicolore laqué.</p>
-                    </div>
-                </div>
-
-                <!-- CARTE 2 : BAINS -->
-                <div class="space-card" onclick="openPhotoModal('bains.jpg', 'La Suite Bains Pop & Baignoires Écarlates')">
-                    <div class="space-card-img">
-                        <img src="bains.jpg" alt="Espace Bains Pop Art">
-                    </div>
-                    <div class="space-card-body">
-                        <h3>L'Espace Bains & Baignoires Écarlates</h3>
-                        <p>Deux somptueuses baignoires îlots rouge vif, vasques en mosaïque rétro, claustras ajourés et miroirs ronds aux teintes primaires.</p>
-                    </div>
-                </div>
-
-                <!-- CARTE 3 : MACHINE A PINCE CASINO -->
-                <div class="space-card" onclick="openPhotoModal('machine-pince.jpg', 'La Machine à Pince Pylones x Barrière au Casino')">
-                    <div class="space-card-img">
-                        <img src="machine-pince.jpg" alt="Machine a Pince Casino Barriere">
-                    </div>
-                    <div class="space-card-body">
-                        <h3>La Machine à Pince Casino VIP</h3>
-                        <p>Une exclusivité mondiale au cœur des salons de jeu : tentez d'attraper les capsules dorées renfermant des cadeaux Pylones collectors.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- POURQUOI CE PARTENARIAT ? -->
-        <section class="section-why">
-            <div class="section-header-center">
-                <span class="tag-pill">La Genèse du Projet</span>
-                <h2>Pourquoi cette Alliance Inédite ?</h2>
-                <p>Deux emblèmes français réunissent leur savoir-faire pour briser les codes de l'hôtellerie de luxe traditionnelle.</p>
-            </div>
-
-            <div class="why-cards-grid">
-                <div class="why-card">
-                    <div class="why-icon"><i class="fa-solid fa-face-smile-beam"></i></div>
-                    <h3>L'Énergie Pop Pylones</h3>
-                    <p>Depuis 1985, Pylones insuffle de la poésie dans le quotidien. Chaque chambre devient une œuvre d'art vivante parée d'orange signature, de miroirs à pois et d'objets cultes qui donnent le sourire.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon" style="color: var(--barriere-gold);"><i class="fa-solid fa-gem"></i></div>
-                    <h3>Le Prestige Barrière</h3>
-                    <p>Le raffinement des palaces français, une conciergerie disponible 24h/24, une literie royale et l’adrénaline feutrée des plus grandes tables de jeux d'argent de Paris.</p>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon" style="color: var(--pylones-pink);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                    <h3>Une Expérience Immersive</h3>
-                    <p>Ce n'est pas seulement un hôtel : c'est un concept où tout le mobilier et les accessoires de votre chambre peuvent être achetés, collectionnés et emportés chez vous.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- EXCLUSIVITÉS DU SÉJOUR -->
-        <section class="section-exclusives">
-            <div class="section-header-center">
-                <h2>Les Exclusivités Incluses dans Votre Séjour</h2>
-                <p>Chaque réservation sur notre site officiel vous donne droit à des privilèges exclusifs.</p>
-            </div>
-
-            <div class="exclusive-banner">
-                <div class="exclusive-item">
-                    <i class="fa-solid fa-coins"></i>
-                    <div>
-                        <h4>50 € de Jetons Casino</h4>
-                        <p>Offerts dès votre arrivée pour tenter votre chance sur les tables de roulette et la Machine à Pince Barrière.</p>
-                    </div>
-                </div>
-                <div class="exclusive-item">
-                    <i class="fa-solid fa-gift"></i>
-                    <div>
-                        <h4>Welcome Pack Pylones</h4>
-                        <p>Une bouteille isotherme, un mug exclusif et le carnet de voyage déposés dans votre chambre.</p>
-                    </div>
-                </div>
-                <div class="exclusive-item">
-                    <i class="fa-solid fa-martini-glass"></i>
-                    <div>
-                        <h4>Cocktail Signature "Pop & Gold"</h4>
-                        <p>Un cocktail de bienvenue offert au bar de l'hôtel servi dans un verre Pylones collector.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
+    </main>
 
     <!-- ========================================== -->
-    <!-- PAGE 2 : LES CHAMBRES & SUITES            -->
+    <!-- 2. PAGE LES CHAMBRES                       -->
     <!-- ========================================== -->
-    <div id="page-chambres" class="page-view">
-        <section class="section-pylones">
-            <div class="section-header-center">
-                <span class="tag-pill">LES CHAMBRES POP ART</span>
-                <h2>Choisissez Votre Expérience</h2>
-                <p>3 univers visuels uniques conçus par les designers Pylones et équipés du confort palace Barrière.</p>
+    <main id="page-chambres" class="page-view">
+        <section class="container">
+            <div class="section-header">
+                <span class="section-tag">Sélection Exclusivité 2025</span>
+                <h1 class="section-title">Les Chambres & Suites Créatives</h1>
+                <p class="section-desc">
+                    Chaque espace a été décoré sur-mesure avec les créations iconiques du studio Pylones et le raffinement Barrière.
+                </p>
             </div>
 
-            <div class="grid-chambres">
-                <!-- CARTE 1 : MADAME LUNETTES -->
-                <div class="chambre-card">
-                    <div class="room-real-photo photo-lunettes" title="Chambre Madame Lunettes Pylones"></div>
-                    <div class="chambre-body">
-                        <div>
-                            <h3>Chambre "Madame Lunettes"</h3>
-                            <div class="chambre-price-tag">180 € <span style="font-size:0.85rem; color:#888; font-weight:normal;">/ nuit</span></div>
-                            <ul class="chambre-features">
-                                <li><i class="fa-solid fa-check"></i> Mur fresque à pois & cadres d'art pop</li>
-                                <li><i class="fa-solid fa-check"></i> Bureau laqué orange avec lampe champignon</li>
-                                <li><i class="fa-solid fa-check"></i> Sculpture chien-ballon rose brillant</li>
-                                <li><i class="fa-solid fa-check"></i> Chemin de lit orange & moquette à pois</li>
-                            </ul>
+            <div class="rooms-grid">
+                <!-- CHAMBRE 1 -->
+                <div class="room-card">
+                    <div class="room-real-photo photo-lunettes" onclick="openPhotoModal('chambres.png', 'Chambre Madame Lunettes')">
+                        <div class="room-badge">Design Signature</div>
+                    </div>
+                    <div class="room-details">
+                        <h3 class="room-title">Chambre « Madame Lunettes »</h3>
+                        <div class="room-specs">
+                            <span><i class="fa-solid fa-vector-square"></i> 28 m²</span>
+                            <span><i class="fa-solid fa-user-group"></i> 2 Personnes</span>
+                            <span><i class="fa-solid fa-martini-glass"></i> Mini-bar Pop</span>
                         </div>
-                        <div>
-                            <div class="goodies-included">
-                                <i class="fa-solid fa-gift"></i> Cadeau : Bouteille isotherme & mug Pylones offerts
-                            </div>
-                            <button class="btn-reservation" style="width: 100%;" onclick="selectRoomAndBook(180)">Réserver cette chambre</button>
+                        <p class="room-desc">
+                            Une atmosphère graphique noir & blanc rehaussée de jaune solaire, mettant à l'honneur le motif signature à lunettes.
+                        </p>
+                        <div class="room-price-row">
+                            <div class="room-price">180 € <span>/ nuit</span></div>
+                            <button class="btn-pop" onclick="selectRoomAndBook('Chambre Madame Lunettes', 180)">Réserver</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- CARTE 2 : SUITE BIENVENUE POP -->
-                <div class="chambre-card">
-                    <div class="room-real-photo photo-bienvenue" title="Suite Bienvenue Pop Pylones x Barrière"></div>
-                    <div class="chambre-body">
-                        <div>
-                            <h3>Suite "Bienvenue Pop"</h3>
-                            <div class="chambre-price-tag">280 € <span style="font-size:0.85rem; color:#888; font-weight:normal;">/ nuit</span></div>
-                            <ul class="chambre-features">
-                                <li><i class="fa-solid fa-check"></i> Enseigne dorée en relief "PYLONES x BARRIÈRE"</li>
-                                <li><i class="fa-solid fa-check"></i> Suspensions cloches colorées en mosaïque</li>
-                                <li><i class="fa-solid fa-check"></i> Fauteuils velours fuchsia & jaune canari</li>
-                                <li><i class="fa-solid fa-check"></i> Table 'Bienvenue ♡' & sol terrazzo design</li>
-                            </ul>
+                <!-- CHAMBRE 2 -->
+                <div class="room-card">
+                    <div class="room-real-photo photo-bienvenue" onclick="openPhotoModal('chambres.png', 'Suite Bienvenue Pop')">
+                        <div class="room-badge" style="border-color: var(--barriere-gold);">Suite Privilège</div>
+                    </div>
+                    <div class="room-details">
+                        <h3 class="room-title">Suite « Bienvenue Pop »</h3>
+                        <div class="room-specs">
+                            <span><i class="fa-solid fa-vector-square"></i> 45 m²</span>
+                            <span><i class="fa-solid fa-user-group"></i> 2-3 Personnes</span>
+                            <span><i class="fa-solid fa-bath"></i> Baignoire Îlot</span>
                         </div>
-                        <div>
-                            <div class="goodies-included">
-                                <i class="fa-solid fa-gift"></i> Cadeau : Boule à neige Tour Eiffel & carnet à pois
-                            </div>
-                            <button class="btn-reservation" style="width: 100%;" onclick="selectRoomAndBook(280)">Réserver cette suite</button>
+                        <p class="room-desc">
+                            Vue panoramique sur les toits parisiens, salon lounge privé avec canapé sculptural et dressing sur-mesure.
+                        </p>
+                        <div class="room-price-row">
+                            <div class="room-price">280 € <span>/ nuit</span></div>
+                            <button class="btn-gold" onclick="selectRoomAndBook('Suite Bienvenue Pop', 280)">Réserver</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- CARTE 3 : BULLE ACIDULÉE -->
-                <div class="chambre-card">
-                    <div class="room-real-photo photo-bulle" title="Chambre Deluxe Bulle Acidulée"></div>
-                    <div class="chambre-body">
-                        <div>
-                            <h3>Chambre Deluxe "Bulle Acidulée"</h3>
-                            <div class="chambre-price-tag">210 € <span style="font-size:0.85rem; color:#888; font-weight:normal;">/ nuit</span></div>
-                            <ul class="chambre-features">
-                                <li><i class="fa-solid fa-check"></i> Mur en carrelage blanc à gros pois colorés</li>
-                                <li><i class="fa-solid fa-check"></i> Grand miroir rond entouré d'ampoules de loge</li>
-                                <li><i class="fa-solid fa-check"></i> Vasque carrelée mosaïque multicolore rétro</li>
-                                <li><i class="fa-solid fa-check"></i> Flacons & trousse de voyage Pylones</li>
-                            </ul>
+                <!-- CHAMBRE 3 -->
+                <div class="room-card">
+                    <div class="room-real-photo photo-bulle" onclick="openPhotoModal('chambres.png', 'Chambre Deluxe Bulle Acidulée')">
+                        <div class="room-badge" style="border-color: var(--pylones-cyan);">Deluxe Color</div>
+                    </div>
+                    <div class="room-details">
+                        <h3 class="room-title">Deluxe « Bulle Acidulée »</h3>
+                        <div class="room-specs">
+                            <span><i class="fa-solid fa-vector-square"></i> 32 m²</span>
+                            <span><i class="fa-solid fa-user-group"></i> 2 Personnes</span>
+                            <span><i class="fa-solid fa-eye"></i> Vue Façade</span>
                         </div>
-                        <div>
-                            <div class="goodies-included">
-                                <i class="fa-solid fa-gift"></i> Cadeau : Trousse de toilette & brosse Pylones
-                            </div>
-                            <button class="btn-reservation" style="width: 100%;" onclick="selectRoomAndBook(210)">Réserver cette chambre</button>
+                        <p class="room-desc">
+                            Un jeu de couleurs cyan et orangées, des luminaires poétiques et une literie grand confort Barrière Signature.
+                        </p>
+                        <div class="room-price-row">
+                            <div class="room-price">210 € <span>/ nuit</span></div>
+                            <button class="btn-pop" onclick="selectRoomAndBook('Chambre Deluxe Bulle Acidulée', 210)">Réserver</button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- ========================================== -->
-    <!-- PAGE 3 : GALERIE PHOTOS & VISUELS         -->
+    <!-- 3. PAGE GALERIE PHOTOS                     -->
     <!-- ========================================== -->
-    <div id="page-galerie" class="page-view">
-        <section class="section-galerie">
-            <div class="section-header-center">
-                <span class="tag-pill">IMMERSION EN IMAGES</span>
-                <h2>Galerie Visuelle de l'Établissement</h2>
-                <p>Parcourez les photographies officielles des chambres, du lobby, de l'espace bains et des salons de jeux du Casino.</p>
+    <main id="page-galerie" class="page-view">
+        <section class="container">
+            <div class="section-header">
+                <span class="section-tag">Portfolio Visuel</span>
+                <h1 class="section-title">Galerie Photographique</h1>
+                <p class="section-desc">
+                    Explorez l'ensemble des espaces réels, objets de collection et installations de l'Hôtel & Casino.
+                </p>
             </div>
 
-            <div class="gallery-filters">
-                <button class="filter-btn active" onclick="filterGallery('all')">Tous les visuels</button>
-                <button class="filter-btn" onclick="filterGallery('hotel')">Lobby & Espaces</button>
-                <button class="filter-btn" onclick="filterGallery('chambres')">Chambres & Bains</button>
-                <button class="filter-btn" onclick="filterGallery('art')">Affiche & Art</button>
-                <button class="filter-btn" onclick="filterGallery('casino')">Casino Barrière</button>
+            <div class="gallery-filter">
+                <button class="filter-btn active" onclick="filterGallery('all', this)">Toutes les Photos</button>
+                <button class="filter-btn" onclick="filterGallery('hotel', this)">Hôtel & Lobby</button>
+                <button class="filter-btn" onclick="filterGallery('checkin', this)">Check-in & Jackpot</button>
+                <button class="filter-btn" onclick="filterGallery('chambres', this)">Chambres & Bains</button>
+                <button class="filter-btn" onclick="filterGallery('art', this)">Art & Collection</button>
             </div>
 
             <div class="gallery-grid" id="gallery-container">
-                <!-- NOUVELLES IMAGES DANS LA GALERIE -->
-                <div class="gallery-item cat-hotel" onclick="openPhotoModal('lobby.jpg', 'Le Grand Lobby Pop avec Canapé Lèvres et Suspensions Florales')">
-                    <img src="lobby.jpg" alt="Lobby de l'Hôtel">
-                    <div class="gallery-caption">Le Grand Lobby « Bocca Pop »</div>
+                <!-- Check-in 1 -->
+                <div class="gallery-item" data-cat="checkin" onclick="openPhotoModal('jackpot-reception.jpg', 'Le Grand Jeu Jackpot de Réception Pylones × Barrière')">
+                    <img src="jackpot-reception.jpg" alt="Jackpot de réception">
+                    <div class="gallery-overlay">
+                        <h4>Grand Jeu de Réception</h4>
+                        <span>Espace Check-in VIP</span>
+                    </div>
                 </div>
 
-                <div class="gallery-item cat-chambres" onclick="openPhotoModal('bains.jpg', 'L\'Espace Bains & Baignoires Écarlates')">
-                    <img src="bains.jpg" alt="Salle de bain Pop">
-                    <div class="gallery-caption">L'Espace Bains & Baignoires Rouges</div>
+                <!-- Check-in 2 -->
+                <div class="gallery-item" data-cat="checkin" onclick="openPhotoModal('checkin-vintage.jpg', 'L\'expérience client au Jackpot mécanique')">
+                    <img src="checkin-vintage.jpg" alt="Client au check-in">
+                    <div class="gallery-overlay">
+                        <h4>Tirage au Check-in</h4>
+                        <span>Expérience Client</span>
+                    </div>
                 </div>
 
-                <div class="gallery-item cat-casino" onclick="openPhotoModal('machine-pince.jpg', 'La Machine à Pince Pylones x Barrière au Casino')">
-                    <img src="machine-pince.jpg" alt="Machine à Pince">
-                    <div class="gallery-caption">La Machine à Pince Casino VIP</div>
+                <!-- Check-in 3 -->
+                <div class="gallery-item" data-cat="checkin" onclick="openPhotoModal('checkin-digital.jpg', 'Borne Tactile Digitale Pylones')">
+                    <img src="checkin-digital.jpg" alt="Borne digitale Pylones">
+                    <div class="gallery-overlay">
+                        <h4>Borne Digitale Pylones</h4>
+                        <span>Installation Interactive</span>
+                    </div>
                 </div>
 
-                <div class="gallery-item cat-art" onclick="openPhotoModal('affiche.jpg', 'L\'Affiche Officielle de la Collaboration - L\'Art de Jouer')">
-                    <img src="affiche.jpg" alt="Affiche Officielle">
-                    <div class="gallery-caption">L'Affiche « L'Art de Jouer »</div>
+                <!-- Lobby -->
+                <div class="gallery-item" data-cat="hotel" onclick="openPhotoModal('lobby.jpg', 'Le Grand Lobby Bocca Pop')">
+                    <img src="lobby.jpg" alt="Lobby Bocca Pop">
+                    <div class="gallery-overlay">
+                        <h4>Le Grand Lobby Bocca</h4>
+                        <span>Espaces Communs</span>
+                    </div>
                 </div>
 
-                <div class="gallery-item cat-hotel" onclick="openPhotoModal('hotel.png', 'L\'Établissement et la Réception Pylones Paris')">
-                    <img src="hotel.png" alt="Établissement">
-                    <div class="gallery-caption">Façade & Accueil de l'Hôtel</div>
+                <!-- Bains -->
+                <div class="gallery-item" data-cat="chambres" onclick="openPhotoModal('bains.jpg', 'Les Bains Acidulés & Miroirs Pop')">
+                    <img src="bains.jpg" alt="Bains Acidulés">
+                    <div class="gallery-overlay">
+                        <h4>Bains Écarlates</h4>
+                        <span>Espace Bien-être</span>
+                    </div>
                 </div>
 
-                <div class="gallery-item cat-chambres" onclick="openPhotoModal('chambres.png', 'Chambres & Suites Pop Art')">
-                    <img src="chambres.png" alt="Chambres">
-                    <div class="gallery-caption">Les 3 Univers des Chambres</div>
+                <!-- Machine Pince -> casino-pince.jpg -->
+                <div class="gallery-item" data-cat="hotel" onclick="openPhotoModal('casino-pince.jpg', 'La Machine à Pince Cadeaux Pylones VIP')">
+                    <img src="casino-pince.jpg" alt="Machine à pince cadeaux">
+                    <div class="gallery-overlay">
+                        <h4>Machine à Pince VIP</h4>
+                        <span>Espace Jeux</span>
+                    </div>
                 </div>
 
-                <div class="gallery-item cat-casino" onclick="openPhotoModal('https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=1000&q=80', 'Les Salons de Jeux du Casino')">
-                    <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=800&q=80" alt="Casino">
-                    <div class="gallery-caption">Table de Roulette Anglaise</div>
+                <!-- Façade -->
+                <div class="gallery-item" data-cat="hotel" onclick="openPhotoModal('hotel.png', 'Façade de l\'Hôtel Pylones Paris Haussmann')">
+                    <img src="hotel.png" alt="Façade Hotel">
+                    <div class="gallery-overlay">
+                        <h4>Façade Haussmann</h4>
+                        <span>Architecture</span>
+                    </div>
                 </div>
 
-                <div class="gallery-item cat-casino" onclick="openPhotoModal('https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=1000&q=80', 'Parc Machines à Sous')">
-                    <img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=800&q=80" alt="Slots">
-                    <div class="gallery-caption">Machines à Sous Barrière</div>
+                <!-- Affiche Art -->
+                <div class="gallery-item" data-cat="art" onclick="openPhotoModal('affiche.jpg', 'Affiche Officielle Encadrée : L\'Art de Jouer')">
+                    <img src="affiche.jpg" alt="Affiche d'Art">
+                    <div class="gallery-overlay">
+                        <h4>Affiche « L'Art de Jouer »</h4>
+                        <span>Collection Officielle</span>
+                    </div>
+                </div>
+
+                <!-- Chambres -->
+                <div class="gallery-item" data-cat="chambres" onclick="openPhotoModal('chambres.png', 'Les Chambres & Suites du Collectionneur')">
+                    <img src="chambres.png" alt="Les Suites Pylones">
+                    <div class="gallery-overlay">
+                        <h4>Suites Décorées</h4>
+                        <span>Chambres 5 Étoiles</span>
+                    </div>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- ========================================== -->
-    <!-- PAGE 4 : BOUTIQUE PYLONES                 -->
+    <!-- 4. PAGE BOUTIQUE                           -->
     <!-- ========================================== -->
-    <div id="page-boutique" class="page-view">
-        <section class="section-boutique">
-            <div class="section-header-center">
-                <span class="tag-pill">BOUTIQUE OFFICIELLE</span>
-                <h2>Les Objets Présents Dans Votre Chambre</h2>
-                <p>Retrouvez tous les objets signatures créateurs de sourires. Commandez-les directement pour une livraison dans votre chambre ou à domicile.</p>
+    <main id="page-boutique" class="page-view">
+        <section class="container">
+            <div class="section-header">
+                <span class="section-tag">Édition Limitée Pylones &times; Barrière</span>
+                <h1 class="section-title">La Boutique Collector</h1>
+                <p class="section-desc">
+                    Retrouvez les objets emblématiques de l'hôtel créés spécialement pour cette collaboration historique.
+                </p>
             </div>
 
             <div class="shop-grid">
-                <!-- ARTICLE : AFFICHE D'ART -->
-                <div class="shop-item">
-                    <img src="affiche.jpg" alt="Affiche Collector" class="poster-mini">
-                    <h4>Affiche Encadrée « L'Art de Jouer »</h4>
-                    <p style="color: #666; font-size: 0.9rem; margin: 8px 0;">Tirage d'art officiel 50x70cm sous cadre noir mat en aluminium.</p>
-                    <p style="color: var(--pylones-orange); font-weight: 800; font-size: 1.2rem;">49.00 €</p>
-                    <button class="btn-add-cart" onclick="addToCart('Affiche Collector L\'Art de Jouer', 49)">Ajouter au panier</button>
+                <!-- PRODUIT 1 : AFFICHE -->
+                <div class="product-card">
+                    <div class="product-img-box" onclick="openPhotoModal('affiche.jpg', 'Affiche Encadrée')">
+                        <img src="affiche.jpg" alt="Affiche Encadrée L'Art de Jouer">
+                    </div>
+                    <h3 class="product-title">Affiche « L'Art de Jouer »</h3>
+                    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Édition numérotée sur papier d'art 300g, encadrement bois noir.</p>
+                    <div class="product-price">49.00 €</div>
+                    <button class="btn-pop" onclick="addToCart('Affiche L\'Art de Jouer', 49)">
+                        <i class="fa-solid fa-cart-plus"></i> Ajouter au panier
+                    </button>
                 </div>
-                <div class="shop-item">
-                    <i class="fa-solid fa-mug-hot"></i>
-                    <h4>Mug "Madame Lunettes"</h4>
-                    <p style="color: #666; font-size: 0.9rem; margin: 8px 0;">Le mug officiel en porcelaine aux couleurs de votre chambre.</p>
-                    <p style="color: var(--pylones-orange); font-weight: 800; font-size: 1.2rem;">16.00 €</p>
-                    <button class="btn-add-cart" onclick="addToCart('Mug Madame Lunettes', 16)">Ajouter au panier</button>
+
+                <!-- PRODUIT 2 -->
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <i class="fa-solid fa-mug-hot" style="font-size: 5rem; color: var(--pylones-yellow);"></i>
+                    </div>
+                    <h3 class="product-title">Mug « Madame Lunettes »</h3>
+                    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Porcelaine sérigraphiée dorure or Barrière & motifs pop.</p>
+                    <div class="product-price">16.00 €</div>
+                    <button class="btn-pop" onclick="addToCart('Mug Madame Lunettes', 16)">
+                        <i class="fa-solid fa-cart-plus"></i> Ajouter au panier
+                    </button>
                 </div>
-                <div class="shop-item">
-                    <i class="fa-solid fa-bottle-water" style="color: var(--pylones-cyan);"></i>
-                    <h4>Gourde Isotherme Pois</h4>
-                    <p style="color: #666; font-size: 0.9rem; margin: 8px 0;">Acier inoxydable double paroi 500ml aux motifs pop acidulés.</p>
-                    <p style="color: var(--pylones-orange); font-weight: 800; font-size: 1.2rem;">24.00 €</p>
-                    <button class="btn-add-cart" onclick="addToCart('Gourde Isotherme Pois', 24)">Ajouter au panier</button>
+
+                <!-- PRODUIT 3 -->
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <i class="fa-solid fa-bottle-water" style="font-size: 5rem; color: var(--pylones-cyan);"></i>
+                    </div>
+                    <h3 class="product-title">Gourde Isotherme Pop</h3>
+                    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Inox double paroi 500ml aux couleurs du partenariat.</p>
+                    <div class="product-price">24.00 €</div>
+                    <button class="btn-pop" onclick="addToCart('Gourde Isotherme Pop', 24)">
+                        <i class="fa-solid fa-cart-plus"></i> Ajouter au panier
+                    </button>
                 </div>
-                <div class="shop-item">
-                    <i class="fa-solid fa-dog" style="color: var(--pylones-yellow);"></i>
-                    <h4>Chien-Ballon Pop Déco</h4>
-                    <p style="color: #666; font-size: 0.9rem; margin: 8px 0;">Sculpture résine chromée identique à celle de votre chevet.</p>
-                    <p style="color: var(--pylones-orange); font-weight: 800; font-size: 1.2rem;">35.00 €</p>
-                    <button class="btn-add-cart" onclick="addToCart('Chien-Ballon Pop Déco', 35)">Ajouter au panier</button>
-                </div>
-                <div class="shop-item">
-                    <i class="fa-solid fa-umbrella" style="color: var(--pylones-orange);"></i>
-                    <h4>Parapluie Silhouette</h4>
-                    <p style="color: #666; font-size: 0.9rem; margin: 8px 0;">Parapluie canne avec poignée sculptée façon personnage.</p>
-                    <p style="color: var(--pylones-orange); font-weight: 800; font-size: 1.2rem;">29.00 €</p>
-                    <button class="btn-add-cart" onclick="addToCart('Parapluie Silhouette', 29)">Ajouter au panier</button>
+
+                <!-- PRODUIT 4 -->
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <i class="fa-solid fa-dog" style="font-size: 5rem; color: var(--pylones-pink);"></i>
+                    </div>
+                    <h3 class="product-title">Sculpture Chien-Ballon</h3>
+                    <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Résine chromée brillante, réplique exacte du lobby.</p>
+                    <div class="product-price">35.00 €</div>
+                    <button class="btn-pop" onclick="addToCart('Sculpture Chien-Ballon', 35)">
+                        <i class="fa-solid fa-cart-plus"></i> Ajouter au panier
+                    </button>
                 </div>
             </div>
         </section>
-    </div>
+    </main>
 
     <!-- ========================================== -->
-    <!-- PAGE 5 : LE CASINO BARRIÈRE               -->
+    <!-- 5. PAGE LE CASINO & JEUX                   -->
     <!-- ========================================== -->
-    <div id="page-casino" class="page-view">
-        <section class="section-barriere">
-            <div class="barriere-header">
-                <h2>Le Casino Barrière</h2>
-                <p>L'excellence des jeux de table, machines à sous et attractions exclusives à deux pas de votre suite.</p>
-            </div>
-
-            <!-- NOUVELLE ENCART : LA MACHINE À PINCE COLLECTOR -->
-            <div class="claw-feature-box">
-                <div class="claw-img-wrap" onclick="openPhotoModal('machine-pince.jpg', 'La Machine à Pince Pylones x Barrière')">
-                    <img src="machine-pince.jpg" alt="Machine à Pince Casino">
-                </div>
-                <div class="claw-text-wrap">
-                    <span class="tag-pill" style="background: var(--barriere-gold); color: #000;">ATTRACTION EXCLUSIVE</span>
-                    <h3>La Machine à Pince Pylones × Barrière</h3>
-                    <p>
-                        Sous les lustres en cristal du Casino, découvrez une attraction inédite : insérez votre jeton offert et tentez d'attraper les sphères lumineuses abritant des objets d'art Pylones, des carafes design et des pass VIP.
-                    </p>
-                    <button class="btn-reservation" onclick="openBookingModal()">Obtenir vos jetons offerts</button>
-                </div>
-            </div>
-
-            <div class="grid-casino" style="margin-top: 40px;">
-                <div class="casino-card">
-                    <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=600&q=80" alt="Roulette Barrière">
-                    <div class="casino-card-body">
-                        <h3>Les Tables de Jeux</h3>
-                        <p>Roulette anglaise, Blackjack et Ultimate Texas Hold'em. Retrouvez l’élégance feutrée de nos croupiers vêtus de noir et or dans un salon d'exception.</p>
-                    </div>
-                </div>
-
-                <div class="casino-card">
-                    <img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=600&q=80" alt="Machines a sous">
-                    <div class="casino-card-body">
-                        <h3>Le Parc Machines à Sous</h3>
-                        <p>Plus de 200 machines à sous traditionnelles et roulettes électroniques de dernière génération sous les dorures du salon principal.</p>
-                    </div>
-                </div>
-
-                <div class="casino-card">
-                    <img src="https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80" alt="Salon VIP">
-                    <div class="casino-card-body">
-                        <h3>Le Salon d'Honneur VIP</h3>
-                        <p>Un espace discret et raffiné réservé aux hauts joueurs, combinant le service d'un palace Barrière et une carte de champagnes millésimés.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MACHINE À SOUS INTERACTIVE -->
-            <div class="slot-machine-container">
-                <h3 style="font-family:'Playfair Display', serif; font-size: 1.8rem; color: var(--barriere-gold);">La Machine Électronique Barrière</h3>
-                <p style="color: #aaa; font-size: 0.9rem; margin-top: 5px;">Essayez vos 500 € de jetons de démonstration offerts !</p>
-
-                <div class="slot-display">
-                    <div class="slot-reel" id="reel1">🍒</div>
-                    <div class="slot-reel" id="reel2">💎</div>
-                    <div class="slot-reel" id="reel3">7️⃣</div>
-                </div>
-
-                <div style="display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:15px;">
-                    <div style="font-weight: 800; font-size: 1.1rem; color: var(--barriere-gold);">
-                        Solde : <span id="chips-balance" style="color: #fff;">500</span> €
-                    </div>
-                    <div>
-                        <label style="font-size: 0.85rem; color:#aaa;">Mise : </label>
-                        <select id="bet-amount" style="padding:6px 12px; border-radius:5px; font-weight:bold;">
-                            <option value="10">10 €</option>
-                            <option value="20">20 €</option>
-                            <option value="50">50 €</option>
-                        </select>
-                    </div>
-                    <button class="btn-spin" id="spin-btn" onclick="spinSlot()">LANCER !</button>
-                </div>
-                <p id="slot-msg" style="margin-top: 20px; font-weight: bold; color: var(--barriere-gold);">Alignez 3 symboles identiques pour le Jackpot !</p>
-            </div>
-        </section>
-    </div>
-
-    <!-- FOOTER OFFICIEL -->
-    <footer>
-        <div class="footer-logos">
-            <span style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--barriere-gold); font-weight: bold;">BARRIÈRE</span>
-            <span style="color: #444;">✕</span>
-            <span style="font-family: 'Montserrat', sans-serif; font-size: 1.4rem; font-style: italic; font-weight: 900; color: var(--pylones-orange);">PYLONES</span>
-        </div>
-        <p style="font-size: 0.8rem; color: #555; line-height: 1.6; max-width: 800px; margin: 0 auto;">
-            Hôtel Pylones Paris & Casino Barrière. Tous droits réservés.<br>
-            Les jeux d'argent et de hasard sont interdits aux mineurs. Jouer comporte des risques : endettement, isolement, dépendance. Pour être aidé, appelez le 09-74-75-13-13.
-        </p>
-    </footer>
-
-    <!-- MODAL DE RÉSERVATION -->
-    <div class="modal-overlay" id="booking-modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('booking-modal')">✕</button>
-            <h3 style="font-size: 1.6rem; color: var(--pylones-orange); margin-bottom: 20px;">Votre Séjour Pop & Casino</h3>
+    <main id="page-casino" class="page-view">
+        <section class="container">
             
-            <div style="display: flex; flex-direction: column; gap: 15px;">
-                <div class="form-group">
-                    <label style="font-size:0.8rem; font-weight:bold;">Votre Nom</label>
-                    <input type="text" id="guest-name" placeholder="Ex: Jean Dupont" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+            <div class="casino-hero">
+                <span class="collab-badge"><i class="fa-solid fa-crown"></i> Expérience Club VIP</span>
+                <h1 class="section-title" style="font-size: 3rem; margin-top: 15px;">Le Casino Pop & Barrière</h1>
+                <p style="color: #e0e0e0; max-width: 700px; margin: 0 auto 30px auto;">
+                    Découvrez une ambiance de jeu féerique où les tables de Roulette et de Blackjack s'habillent des motifs pétillants de Pylones.
+                </p>
+                <div style="display:flex; justify-content:center; gap:15px; flex-wrap:wrap;">
+                    <button class="btn-gold" onclick="openPhotoModal('casino-pince.jpg', 'Machine à Pince VIP')">
+                        <i class="fa-solid fa-bullseye"></i> Voir la Machine à Pince
+                    </button>
+                    <button class="btn-pop" onclick="document.getElementById('slot-game-anchor').scrollIntoView({behavior:'smooth'})">
+                        <i class="fa-solid fa-play"></i> Jouer au Jackpot
+                    </button>
                 </div>
-                <div style="display: flex; gap: 10px;">
-                    <div class="form-group" style="flex:1;">
-                        <label style="font-size:0.8rem; font-weight:bold;">Arrivée</label>
-                        <input type="date" id="book-in" onchange="calculateStayTotal()" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+            </div>
+
+            <!-- SLOT MACHINE DIGITALE -->
+            <div id="slot-game-anchor" class="slot-container">
+                <span class="section-tag" style="color:var(--pylones-yellow);"><i class="fa-solid fa-bolt"></i> Borne Check-in Virtuelle</span>
+                <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Jackpot Cadeaux Pylones &times; Barrière</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">
+                    Alignez 3 symboles identiques pour imprimer votre bon de réduction immédiat !
+                </p>
+
+                <div class="slot-reels">
+                    <div class="reel" id="reel1">🦓</div>
+                    <div class="reel" id="reel2">🫖</div>
+                    <div class="reel" id="reel3">🏺</div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn-pop" id="btn-spin" onclick="spinSlotMachine()" style="padding: 12px 35px; font-size: 1rem;">
+                        <i class="fa-solid fa-rotate"></i> Actionner le Jackpot
+                    </button>
+                </div>
+
+                <div id="slot-message" style="margin-top: 15px; font-weight: 700; min-height: 24px; color: var(--barriere-gold);"></div>
+
+                <!-- TICKET DE RÉDUCTION IMPRIMÉ SIMULÉ -->
+                <div class="jackpot-ticket" id="printed-ticket">
+                    <div style="font-size: 0.75rem; letter-spacing: 1px;">PYLONES × BARRIÈRE PARIS</div>
+                    <h4>GAGNÉ !</h4>
+                    <p style="font-size: 0.82rem; font-weight:bold;">VOTRE BON À CODE RÉDUC</p>
+                    <div class="qr-box">
+                        <i class="fa-solid fa-qrcode"></i>
                     </div>
-                    <div class="form-group" style="flex:1;">
-                        <label style="font-size:0.8rem; font-weight:bold;">Départ</label>
-                        <input type="date" id="book-out" onchange="calculateStayTotal()" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+                    <div style="font-size: 0.8rem; background: #000; color:#fff; padding: 4px; margin: 8px 0; font-weight: bold;">
+                        CODE : <span id="promo-code">PYLONES-VIP</span>
+                    </div>
+                    <p style="font-size: 0.72rem; color: #555;">Valable sur votre séjour, à la boutique et au Bar du Casino.</p>
+                </div>
+            </div>
+
+            <!-- MACHINE À PINCE VEDETTE (casino-pince.jpg) -->
+            <div style="margin-top: 70px;">
+                <div class="spotlight-item">
+                    <div class="spotlight-media" onclick="openPhotoModal('casino-pince.jpg', 'La Machine à Pince Géante Pylones')">
+                        <img src="casino-pince.jpg" alt="Machine à pince cadeaux Barrière Pylones">
+                    </div>
+                    <div class="spotlight-text">
+                        <span class="section-tag">Jeu Exclusif</span>
+                        <h3 class="section-title">La Machine à Pince Géante</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">
+                            Installée au cœur de la salle de jeux, cette machine à sous interactive permet d'attraper des sphères surprises renfermant des porte-clés Pylones, des jetons Barrière et des nuitées de luxe !
+                        </p>
+                        <button class="btn-gold" onclick="openBookingModal()">Réserver mon Séjour Joueur</button>
                     </div>
                 </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MODAL DE RÉSERVATION (BOOKING)             -->
+    <!-- ========================================== -->
+    <div class="modal" id="modal-booking">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeModal('modal-booking')"><i class="fa-solid fa-xmark"></i></button>
+            <span class="section-tag">Réservation Sécurisée</span>
+            <h3 class="section-title" style="font-size: 1.6rem; margin-bottom: 20px;">Réservez Votre Expérience</h3>
+            
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)">
                 <div class="form-group">
-                    <label style="font-size:0.8rem; font-weight:bold;">Chambre Sélectionnée</label>
-                    <select id="book-room-select" onchange="calculateStayTotal()" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
-                        <option value="180">Chambre Madame Lunettes (180€ / nuit)</option>
-                        <option value="280">Suite Bienvenue Pop (280€ / nuit)</option>
-                        <option value="210">Deluxe Bulle Acidulée (210€ / nuit)</option>
+                    <label class="form-label">Type d'Hébergement</label>
+                    <select class="form-select" id="book-room-type" onchange="updateBookingEstimate()">
+                        <option value="180" data-name="Chambre Madame Lunettes">Chambre Madame Lunettes (180 € / nuit)</option>
+                        <option value="280" data-name="Suite Bienvenue Pop">Suite Bienvenue Pop (280 € / nuit)</option>
+                        <option value="210" data-name="Chambre Deluxe Bulle Acidulée">Chambre Deluxe Bulle Acidulée (210 € / nuit)</option>
                     </select>
                 </div>
-                <div style="background: #FFF2EB; padding: 15px; border-radius: 10px;">
-                    <div style="display: flex; justify-content: space-between; font-weight: bold;">
-                        <span>Total du séjour :</span>
-                        <span id="booking-total-price" style="color: var(--pylones-orange); font-size: 1.3rem;">180 €</span>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label class="form-label">Date d'arrivée</label>
+                        <input type="date" class="form-input" id="book-checkin" required onchange="updateBookingEstimate()">
                     </div>
-                    <p style="font-size: 0.75rem; color: #777; margin-top: 5px;">+ Inclus : 50€ de jetons Casino Barrière & Welcome Pack Pylones.</p>
+                    <div class="form-group">
+                        <label class="form-label">Date de départ</label>
+                        <input type="date" class="form-input" id="book-checkout" required onchange="updateBookingEstimate()">
+                    </div>
                 </div>
-                <button class="btn-reservation" onclick="confirmReservation()">Confirmer la réservation</button>
-            </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nom et Prénom</label>
+                    <input type="text" class="form-input" placeholder="Ex: Jean Dupont" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email de confirmation</label>
+                    <input type="email" class="form-input" placeholder="jean.dupont@email.com" required>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 6px; margin-bottom: 20px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.9rem; color:#aaa;">Total Estimé du Séjour :</span>
+                    <span id="booking-total-price" style="font-size: 1.4rem; font-weight:800; color:var(--barriere-gold);">180 €</span>
+                </div>
+
+                <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 14px;">
+                    <i class="fa-solid fa-lock"></i> Confirmer & Tirage Check-in Offert
+                </button>
+            </form>
         </div>
     </div>
 
-    <!-- MODAL DU PANIER -->
-    <div class="modal-overlay" id="cart-modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('cart-modal')">✕</button>
-            <h3 style="font-size: 1.6rem; color: var(--pylones-pink); margin-bottom: 20px;">Votre Panier Pylones</h3>
+    <!-- ========================================== -->
+    <!-- MODAL PANIER BOUTIQUE                      -->
+    <!-- ========================================== -->
+    <div class="modal" id="modal-cart">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeModal('modal-cart')"><i class="fa-solid fa-xmark"></i></button>
+            <span class="section-tag">Votre Panier</span>
+            <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 15px;">Articles Sélectionnés</h3>
+            
             <div id="cart-items-list" style="margin-bottom: 20px; max-height: 250px; overflow-y: auto;">
-                <p style="color: #777;">Votre panier est vide.</p>
+                <p style="color:var(--text-muted); font-size:0.9rem;">Votre panier est actuellement vide.</p>
             </div>
-            <div style="border-top: 2px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; font-weight: 800; font-size: 1.2rem; margin-bottom: 20px;">
-                <span>Total :</span>
-                <span id="cart-total-price" style="color: var(--pylones-orange);">0.00 €</span>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top: 1px solid var(--border-light); padding-top: 15px; margin-bottom: 20px;">
+                <span style="font-weight:700;">Sous-total :</span>
+                <span id="cart-total-amount" style="font-size: 1.3rem; font-weight: 800; color:var(--pylones-yellow);">0.00 €</span>
             </div>
-            <button class="btn-reservation" style="width: 100%;" onclick="checkoutCart()">Finaliser ma commande</button>
+
+            <button class="btn-pop" style="width: 100%; justify-content: center;" onclick="alert('Commande validée ! Vos articles Collector seront préparés.')">
+                <i class="fa-solid fa-credit-card"></i> Valider ma Commande
+            </button>
         </div>
     </div>
 
-    <!-- MODAL APERÇU PHOTO -->
-    <div class="modal-overlay" id="photo-modal">
-        <div class="modal-content" style="max-width:850px; padding:20px; text-align:center;">
-            <button class="modal-close" onclick="closeModal('photo-modal')">✕</button>
-            <img id="photo-modal-img" src="" style="width:100%; max-height:72vh; object-fit:contain; border-radius:10px;">
-            <h4 id="photo-modal-title" style="margin-top:15px; font-size:1.2rem; color:#222;"></h4>
+    <!-- ========================================== -->
+    <!-- MODAL VISIONNEUSE PHOTO (LIGHTBOX)         -->
+    <!-- ========================================== -->
+    <div class="modal" id="modal-lightbox" onclick="closeModal('modal-lightbox')">
+        <div style="position:relative; text-align:center;" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal('modal-lightbox')" style="top:-35px; right:0; color:#fff;"><i class="fa-solid fa-xmark"></i></button>
+            <img src="" id="lightbox-target-img" class="lightbox-img" alt="Zoom photo">
+            <div id="lightbox-caption" style="margin-top: 10px; color: var(--barriere-gold); font-weight: 600;"></div>
         </div>
     </div>
 
-    <!-- SCRIPTS ET LOGIQUE SINGLE PAGE -->
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo-title" style="margin-bottom: 12px;">
+                    <span class="logo-pylones">PYLONES</span> &times; <span class="logo-barriere">BARRIÈRE</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                    L'adresse parisienne où la joie du design rencontre la passion du jeu. Un univers 5 étoiles sur-mesure au 136 Boulevard Haussmann, Paris 8e.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="navigateTo('page-home')">Accueil & Partenariat</a></li>
+                    <li><a href="#" onclick="navigateTo('page-chambres')">Chambres & Suites</a></li>
+                    <li><a href="#" onclick="navigateTo('page-galerie')">Galerie Photos</a></li>
+                    <li><a href="#" onclick="navigateTo('page-boutique')">Boutique Collector</a></li>
+                    <li><a href="#" onclick="navigateTo('page-casino')">Le Casino & Jackpot</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Installations</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="openPhotoModal('jackpot-reception.jpg', 'Jackpot de Réception')">Check-in Gagnant</a></li>
+                    <li><a href="#" onclick="openPhotoModal('lobby.jpg', 'Grand Lobby')">Lobby Bocca Pop</a></li>
+                    <li><a href="#" onclick="openPhotoModal('bains.jpg', 'Bains Acidulés')">Bains Écarlates</a></li>
+                    <li><a href="#" onclick="openPhotoModal('casino-pince.jpg', 'Machine à Pince')">Machine à Pince VIP</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Informations & Contact</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">
+                    <i class="fa-solid fa-phone" style="color:var(--barriere-gold);"></i> +33 (0)1 42 68 55 00
+                </p>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                    <i class="fa-solid fa-envelope" style="color:var(--barriere-gold);"></i> contact@pylones-barriere-hotel.com
+                </p>
+                <button class="btn-gold" style="padding: 6px 14px; font-size: 0.78rem;" onclick="openBookingModal()">
+                    Réserver en direct
+                </button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Hôtel Pylones Paris & Casino Barrière. Tous droits réservés. Jouer comporte des risques : endettement, isolement, dépendance. Appelez le 09 74 75 13 13.
+        </div>
+    </footer>
+
+    <!-- LOGIQUE JAVASCRIPT -->
     <script>
-        /* GESTION DU ROUTING SINGLE PAGE */
+        // ROUTEUR SIMPLE SINGLE-PAGE
         function navigateTo(pageId) {
-            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.page-view').forEach(page => {
+                page.classList.remove('active');
+            });
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
 
-            const targetPage = document.getElementById('page-' + pageId);
-            const targetNav = document.getElementById('nav-' + pageId);
-
-            if(targetPage) targetPage.classList.add('active');
-            if(targetNav) targetNav.classList.add('active');
+            // Met à jour l'état actif du menu
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            const currentNav = Array.from(document.querySelectorAll('.nav-links a')).find(a => 
+                a.getAttribute('onclick') && a.getAttribute('onclick').includes(pageId)
+            );
+            if (currentNav) {
+                currentNav.classList.add('active');
+            }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /* DATES PAR DÉFAUT */
-        const today = new Date();
-        const tomorrow = new Date();
-        tomorrow.setDate(today.getDate() + 2);
-        
-        document.getElementById('book-in').value = today.toISOString().split('T')[0];
-        document.getElementById('book-out').value = tomorrow.toISOString().split('T')[0];
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.innerText = msg;
-            toast.style.display = 'block';
-            setTimeout(() => { toast.style.display = 'none'; }, 3000);
-        }
-
-        function openBookingModal() {
-            calculateStayTotal();
-            document.getElementById('booking-modal').style.display = 'flex';
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
-
-        function selectRoomAndBook(price) {
-            document.getElementById('book-room-select').value = price;
-            openBookingModal();
-        }
-
-        function calculateStayTotal() {
-            const d1 = new Date(document.getElementById('book-in').value);
-            const d2 = new Date(document.getElementById('book-out').value);
-            const nights = Math.max(1, Math.round((d2 - d1) / (1000 * 60 * 60 * 24)));
-            const price = parseInt(document.getElementById('book-room-select').value);
-            const total = nights * price;
-            document.getElementById('booking-total-price').innerText = total + " € (" + nights + " nuit(s))";
-        }
-
-        function confirmReservation() {
-            const name = document.getElementById('guest-name').value;
-            if(!name) { alert("Veuillez renseigner votre nom."); return; }
-            closeModal('booking-modal');
-            const ref = "BP-" + Math.floor(100000 + Math.random() * 900000);
-            alert("🎉 Merci " + name + " !\nVotre réservation sous la référence " + ref + " est confirmée.\nVos jetons Casino et Welcome Pack Pylones vous attendent à l'accueil !");
-        }
-
-        /* GALERIE */
-        function filterGallery(category) {
+        // GESTION DU FILTRE DE LA GALERIE
+        function filterGallery(category, clickedBtn) {
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            if(clickedBtn) clickedBtn.classList.add('active');
 
             const items = document.querySelectorAll('.gallery-item');
             items.forEach(item => {
-                if (category === 'all' || item.classList.contains('cat-' + category)) {
+                if (category === 'all' || item.getAttribute('data-cat') === category) {
                     item.style.display = 'block';
                 } else {
                     item.style.display = 'none';
@@ -1027,111 +1709,149 @@
             });
         }
 
-        function openPhotoModal(src, title) {
-            document.getElementById('photo-modal-img').src = src;
-            document.getElementById('photo-modal-title').innerText = title;
-            document.getElementById('photo-modal').style.display = 'flex';
+        // VISIONNEUSE PHOTO / LIGHTBOX
+        function openPhotoModal(imgSrc, captionText) {
+            const modal = document.getElementById('modal-lightbox');
+            const targetImg = document.getElementById('lightbox-target-img');
+            const targetCaption = document.getElementById('lightbox-caption');
+
+            targetImg.src = imgSrc;
+            targetCaption.textContent = captionText || '';
+            modal.classList.add('active');
         }
 
-        /* PANIER & BOUTIQUE */
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // GESTION DU PANIER
         let cart = [];
+
         function addToCart(title, price) {
             cart.push({ title, price });
-            updateCart();
-            showToast("🛍️ " + title + " ajouté au panier !");
+            updateCartDisplay();
+            alert(`"${title}" a été ajouté à votre panier !`);
         }
 
-        function updateCart() {
-            document.getElementById('cart-count').innerText = cart.length;
-            const list = document.getElementById('cart-items-list');
-            list.innerHTML = "";
-            let total = 0;
-            if(cart.length === 0) {
-                list.innerHTML = "<p style='color:#777;'>Votre panier est vide.</p>";
-            } else {
-                cart.forEach((item, index) => {
-                    total += item.price;
-                    list.innerHTML += `
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                            <span>${item.title}</span>
-                            <span><strong>${item.price.toFixed(2)} €</strong> <i class="fa-solid fa-trash" style="color:#ff3333; cursor:pointer; margin-left:10px;" onclick="removeFromCart(${index})"></i></span>
-                        </div>
-                    `;
-                });
-            }
-            document.getElementById('cart-total-price').innerText = total.toFixed(2) + " €";
-        }
+        function updateCartDisplay() {
+            document.getElementById('cart-counter').textContent = cart.length;
+            const listContainer = document.getElementById('cart-items-list');
+            const totalContainer = document.getElementById('cart-total-amount');
 
-        function removeFromCart(i) {
-            cart.splice(i, 1);
-            updateCart();
-        }
-
-        function openCart() {
-            updateCart();
-            document.getElementById('cart-modal').style.display = 'flex';
-        }
-
-        function checkoutCart() {
-            if(cart.length === 0) { alert("Votre panier est vide."); return; }
-            cart = [];
-            updateCart();
-            closeModal('cart-modal');
-            alert("✨ Merci pour vos achats Pylones ! Votre commande sera préparée pour votre séjour.");
-        }
-
-        /* MACHINE À SOUS */
-        let chips = 500;
-        const symbols = ['🍒', '🍋', '🔔', '💎', '7️⃣'];
-
-        function spinSlot() {
-            const bet = parseInt(document.getElementById('bet-amount').value);
-            if(chips < bet) {
-                alert("Vous n'avez plus assez de jetons Barrière !");
+            if (cart.length === 0) {
+                listContainer.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Votre panier est actuellement vide.</p>';
+                totalContainer.textContent = '0.00 €';
                 return;
             }
 
-            chips -= bet;
-            document.getElementById('chips-balance').innerText = chips;
-            const btn = document.getElementById('spin-btn');
-            btn.disabled = true;
-            document.getElementById('slot-msg').innerText = "Les rouleaux tournent...";
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.05);">
+                        <span style="font-size:0.88rem;">${item.title}</span>
+                        <span style="font-weight:700; color:var(--pylones-yellow);">${item.price.toFixed(2)} €</span>
+                    </div>
+                `;
+            });
 
-            let count = 0;
-            const interval = setInterval(() => {
-                document.getElementById('reel1').innerText = symbols[Math.floor(Math.random() * symbols.length)];
-                document.getElementById('reel2').innerText = symbols[Math.floor(Math.random() * symbols.length)];
-                document.getElementById('reel3').innerText = symbols[Math.floor(Math.random() * symbols.length)];
-                count++;
-                if(count > 15) {
-                    clearInterval(interval);
-                    finalizeSpin(bet);
-                    btn.disabled = false;
+            listContainer.innerHTML = html;
+            totalContainer.textContent = total.toFixed(2) + ' €';
+        }
+
+        function openCartModal() {
+            document.getElementById('modal-cart').classList.add('active');
+        }
+
+        // GESTION DE LA RÉSERVATION
+        function openBookingModal() {
+            const today = new Date();
+            const tomorrow = new Date();
+            tomorrow.setDate(today.getDate() + 1);
+
+            document.getElementById('book-checkin').value = today.toISOString().split('T')[0];
+            document.getElementById('book-checkout').value = tomorrow.toISOString().split('T')[0];
+
+            updateBookingEstimate();
+            document.getElementById('modal-booking').classList.add('active');
+        }
+
+        function selectRoomAndBook(roomName, price) {
+            openBookingModal();
+            const selectEl = document.getElementById('book-room-type');
+            for(let i=0; i < selectEl.options.length; i++) {
+                if(selectEl.options[i].getAttribute('data-name') === roomName) {
+                    selectEl.selectedIndex = i;
+                    break;
                 }
-            }, 80);
-        }
-
-        function finalizeSpin(bet) {
-            const r1 = document.getElementById('reel1').innerText;
-            const r2 = document.getElementById('reel2').innerText;
-            const r3 = document.getElementById('reel3').innerText;
-
-            if(r1 === r2 && r2 === r3) {
-                let win = bet * 10;
-                if(r1 === '7️⃣') win = bet * 50;
-                chips += win;
-                document.getElementById('chips-balance').innerText = chips;
-                document.getElementById('slot-msg').innerText = "💥 JACKPOT ! Vous gagnez " + win + " € !";
-                showToast("🏆 Bravo ! Gain de " + win + " €");
-            } else if (r1 === r2 || r2 === r3 || r1 === r3) {
-                let win = bet * 2;
-                chips += win;
-                document.getElementById('chips-balance').innerText = chips;
-                document.getElementById('slot-msg').innerText = "✨ Petite combinaison ! Vous gagnez " + win + " €.";
-            } else {
-                document.getElementById('slot-msg').innerText = "Pas de chance pour ce coup-ci... Rejouez !";
             }
+            updateBookingEstimate();
         }
+
+        function updateBookingEstimate() {
+            const pricePerNight = parseFloat(document.getElementById('book-room-type').value) || 180;
+            const inDate = new Date(document.getElementById('book-checkin').value);
+            const outDate = new Date(document.getElementById('book-checkout').value);
+
+            let nights = Math.ceil((outDate - inDate) / (1000 * 60 * 60 * 24));
+            if (isNaN(nights) || nights < 1) nights = 1;
+
+            const total = pricePerNight * nights;
+            document.getElementById('booking-total-price').textContent = `${total} € (${nights} nuit${nights > 1 ? 's' : ''})`;
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            alert("Félicitations ! Votre réservation a été enregistrée. Présentez-vous à la réception pour actionner le Grand Jeu Jackpot !");
+            closeModal('modal-booking');
+        }
+
+        // MACHINE À SOUS INTERACTIVE & TICKET IMPRIMÉ
+        const slotSymbols = ['🦓', '🫖', '🏺', '🎈', '👑'];
+        let isSpinning = false;
+
+        function spinSlotMachine() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const reel1 = document.getElementById('reel1');
+            const reel2 = document.getElementById('reel2');
+            const reel3 = document.getElementById('reel3');
+            const msg = document.getElementById('slot-message');
+            const ticket = document.getElementById('printed-ticket');
+
+            reel1.classList.add('spinning');
+            reel2.classList.add('spinning');
+            reel3.classList.add('spinning');
+            msg.textContent = "Tirage en cours à la réception...";
+            ticket.style.display = "none";
+
+            setTimeout(() => {
+                reel1.classList.remove('spinning');
+                reel2.classList.remove('spinning');
+                reel3.classList.remove('spinning');
+
+                const winningSymbol = slotSymbols[Math.floor(Math.random() * 3)];
+                reel1.textContent = winningSymbol;
+                reel2.textContent = winningSymbol;
+                reel3.textContent = winningSymbol;
+
+                msg.textContent = "🎉 JACKPOT DÉCROCHÉ ! Ticket imprimé ci-dessous :";
+                
+                ticket.style.display = "block";
+                document.getElementById('promo-code').textContent = "POP-" + Math.floor(1000 + Math.random() * 9000);
+                
+                isSpinning = false;
+            }, 1200);
+        }
+
+        // FERMETURE MODALS AVEC ECHAP
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+            }
+        });
     </script>
 </body>
 </html>
