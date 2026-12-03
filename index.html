@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hôtel Pylones Paris & Casino Barrière | Site Officiel</title>
     
-    <!-- Polices officielles -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,900;1,800;1,900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
@@ -26,7 +25,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Montserrat', sans-serif; background: #fff; color: #222; scroll-behavior: smooth; }
 
-        /* --- HEADER DOUBLE IDENTITÉ EXACT --- */
+        /* --- HEADER DOUBLE IDENTITÉ --- */
         header {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
             background: #ffffff; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
@@ -36,7 +35,6 @@
 
         .dual-brand { display: flex; align-items: center; gap: 25px; cursor: pointer; }
         
-        /* Logo Barrière Exact */
         .barriere-logo-wrap { display: flex; flex-direction: column; align-items: center; line-height: 1; }
         .barriere-b { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--barriere-gold); position: relative; font-weight: 700; }
         .barriere-b::after { content: "✦"; font-size: 0.7rem; position: absolute; bottom: 3px; right: -8px; color: var(--barriere-gold); }
@@ -44,7 +42,6 @@
 
         .brand-divider { height: 35px; width: 1px; background-color: #ddd; }
 
-        /* Logo Pylones Exact */
         .pylones-logo-wrap { display: flex; flex-direction: column; line-height: 1; }
         .pylones-name { font-size: 1.8rem; font-style: italic; font-weight: 900; color: var(--pylones-orange); letter-spacing: 0.5px; text-transform: uppercase; }
         .pylones-sub { font-size: 0.65rem; color: var(--pylones-orange); font-weight: 400; letter-spacing: 1px; margin-top: 1px; }
@@ -68,7 +65,7 @@
         }
         .btn-reservation:hover { transform: translateY(-2px); background-color: #d04d1b; }
 
-        /* --- HERO SPLIT DU DESIGN PRÉCÉDENT --- */
+        /* --- HERO SPLIT --- */
         .hero { margin-top: 75px; min-height: 72vh; display: flex; position: relative; }
 
         .hero-left {
@@ -100,7 +97,7 @@
         .hero-right h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--barriere-gold); margin-bottom: 15px; }
         .hero-right p { font-size: 1rem; max-width: 400px; color: #ddd; line-height: 1.6; }
 
-        /* --- BARRE FLOTTANTE DE RÉSERVATION RAPIDE --- */
+        /* --- BARRE DE RÉSERVATION --- */
         .quick-booking-container {
             max-width: 1100px; margin: -35px auto 40px; position: relative; z-index: 20; padding: 0 20px;
         }
@@ -114,7 +111,7 @@
             padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-weight: 600;
         }
 
-        /* --- SECTION 1 : HÔTEL PYLONES (DESIGN IDENTIQUE COLLAGE) --- */
+        /* --- SECTION 1 : HÔTEL PYLONES & LES VRAIES PHOTOS --- */
         .section-pylones { padding: 60px 50px 90px; background-color: #ffffff; }
         .pylones-header { text-align: center; max-width: 800px; margin: 0 auto 60px; }
         .pylones-header h2 { font-size: 3rem; font-weight: 900; color: #111; margin-bottom: 15px; }
@@ -124,30 +121,26 @@
         .chambre-card {
             border-radius: 20px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.07);
             overflow: hidden; border: 2px solid #f0f0f0; display: flex; flex-direction: column;
+            transition: transform 0.3s;
         }
+        .chambre-card:hover { transform: translateY(-5px); }
 
-        .room-visual {
-            height: 250px; position: relative; background-color: #FAF8F5;
-            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        /* MAGIE CSS : Découpage parfait de l'image chambres.jpg */
+        .room-real-photo {
+            height: 280px;
+            width: 100%;
+            background-image: url('chambres.jpg');
+            background-size: 303% auto;
+            background-repeat: no-repeat;
+            border-bottom: 4px solid var(--pylones-orange);
+            background-color: #eee;
         }
-
-        .iconic-face { text-align: center; z-index: 2; }
-        .iconic-face i.glasses { font-size: 4.2rem; color: #111; display: block; }
-        .iconic-face .lips {
-            width: 32px; height: 16px; background-color: var(--pylones-pink);
-            border-radius: 0 0 32px 32px; margin: 8px auto 0;
-        }
-
-        .dots-bg {
-            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background-image: 
-                radial-gradient(var(--pylones-yellow) 22px, transparent 23px),
-                radial-gradient(var(--pylones-pink) 28px, transparent 29px),
-                radial-gradient(var(--pylones-cyan) 18px, transparent 19px),
-                radial-gradient(var(--pylones-orange) 30px, transparent 31px);
-            background-size: 200px 200px, 250px 250px, 180px 180px, 220px 220px;
-            background-position: 10px 10px, 120px 40px, 30px 120px, 140px 130px; opacity: 0.9;
-        }
+        /* Photo 1 : Madame Lunettes (Gauche) */
+        .photo-lunettes { background-position: 0% 12%; }
+        /* Photo 2 : Suite Bienvenue Pop (Milieu) */
+        .photo-bienvenue { background-position: 50% 12%; }
+        /* Photo 3 : Bulle Acidulée (Droite) */
+        .photo-bulle { background-position: 100% 12%; }
 
         .chambre-body { padding: 30px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .chambre-body h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; color: #111; }
@@ -175,7 +168,7 @@
             border-radius: 30px; font-weight: 800; border: none; cursor: pointer; text-decoration: none;
         }
 
-        /* --- BOUTIQUE INTERACTIVE DÉROULANTE --- */
+        /* --- BOUTIQUE INTERACTIVE --- */
         .shop-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 25px; max-width: 1250px; margin: 30px auto 0; padding-top: 20px;
@@ -191,7 +184,7 @@
             padding: 9px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; width: 100%;
         }
 
-        /* --- SECTION 2 : LE CASINO BARRIÈRE (DESIGN EXACT ET CARTES PHOTOS) --- */
+        /* --- SECTION 2 : LE CASINO BARRIÈRE --- */
         .section-barriere {
             background-color: var(--barriere-black); padding: 90px 50px; color: white; border-top: 5px solid var(--barriere-gold);
         }
@@ -213,7 +206,7 @@
         .casino-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--barriere-gold); margin-bottom: 12px; }
         .casino-card-body p { color: #bbb; font-size: 0.95rem; line-height: 1.6; }
 
-        /* --- MACHINE À SOUS INTERACTIVE DANS LE SALON BARRIÈRE --- */
+        /* --- MACHINE À SOUS INTERACTIVE BARRIÈRE --- */
         .slot-machine-container {
             background: linear-gradient(145deg, #1f1f26, #141418); border: 3px solid var(--barriere-gold);
             border-radius: 20px; max-width: 700px; margin: 60px auto 0; padding: 35px; text-align: center;
@@ -234,7 +227,7 @@
         }
         .btn-spin:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        /* --- MODALS (RÉSERVATION & PANIER) --- */
+        /* --- MODALS --- */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
@@ -252,7 +245,6 @@
             display: none; box-shadow: 0 5px 20px rgba(0,0,0,0.3); border-left: 5px solid var(--pylones-orange);
         }
 
-        /* FOOTER */
         footer {
             background-color: #0d0d0e; padding: 50px 20px 30px; color: #888; text-align: center; border-top: 1px solid #222;
         }
@@ -272,7 +264,7 @@
 
     <div id="toast">Notification</div>
 
-    <!-- HEADER OFFICIEL DOUBLE MARQUE -->
+    <!-- HEADER OFFICIEL -->
     <header>
         <div class="dual-brand" onclick="window.scrollTo(0,0)">
             <div class="barriere-logo-wrap">
@@ -315,7 +307,7 @@
         </div>
     </section>
 
-    <!-- BARRE FLOTTANTE DE RÉSERVATION RAPIDE -->
+    <!-- BARRE RAPIDE DE RÉSERVATION -->
     <div class="quick-booking-container">
         <div class="quick-booking-bar">
             <div class="form-group">
@@ -338,7 +330,7 @@
         </div>
     </div>
 
-    <!-- SECTION 1 : HÔTEL PYLONES (100% DESIGN DU COLLAGE) -->
+    <!-- SECTION 1 : HÔTEL PYLONES AVEC LES PHOTOS RÉELLES -->
     <section id="hotel-pylones" class="section-pylones">
         <div class="pylones-header">
             <span class="tag-pylones-hotel">HÔTEL PYLONES PARIS</span>
@@ -347,24 +339,18 @@
         </div>
 
         <div class="grid-chambres">
-            <!-- CARTE 1 : MADAME LUNETTES -->
+            <!-- CARTE 1 : MADAME LUNETTES (PHOTO RÉELLE DE GAUCHE) -->
             <div class="chambre-card">
-                <div class="room-visual">
-                    <div class="dots-bg"></div>
-                    <div class="iconic-face">
-                        <i class="fa-solid fa-glasses glasses"></i>
-                        <div class="lips"></div>
-                    </div>
-                </div>
+                <div class="room-real-photo photo-lunettes" title="Chambre Madame Lunettes Pylones"></div>
                 <div class="chambre-body">
                     <div>
                         <h3>Chambre "Madame Lunettes"</h3>
                         <div class="chambre-price-tag">180 € <span style="font-size:0.85rem; color:#888; font-weight:normal;">/ nuit</span></div>
                         <ul class="chambre-features">
-                            <li><i class="fa-solid fa-check"></i> Mur fresque à pois & motif visage signature</li>
-                            <li><i class="fa-solid fa-check"></i> Bureau laqué orange vif avec lampe champignon</li>
-                            <li><i class="fa-solid fa-check"></i> Sculpture chien-ballon rose pop</li>
-                            <li><i class="fa-solid fa-check"></i> Chemin de lit orange & coussins brodés</li>
+                            <li><i class="fa-solid fa-check"></i> Mur fresque à pois & cadres d'art pop</li>
+                            <li><i class="fa-solid fa-check"></i> Bureau laqué orange avec lampe champignon</li>
+                            <li><i class="fa-solid fa-check"></i> Sculpture chien-ballon rose brillant</li>
+                            <li><i class="fa-solid fa-check"></i> Chemin de lit orange & moquette à pois</li>
                         </ul>
                     </div>
                     <div>
@@ -376,21 +362,18 @@
                 </div>
             </div>
 
-            <!-- CARTE 2 : SUITE BIENVENUE POP -->
+            <!-- CARTE 2 : SUITE BIENVENUE POP (PHOTO RÉELLE DU MILIEU) -->
             <div class="chambre-card">
-                <div class="room-visual" style="background-color: #FFF2EB;">
-                    <div class="dots-bg" style="opacity: 0.5;"></div>
-                    <i class="fa-solid fa-couch" style="font-size: 4rem; color: var(--pylones-orange); z-index: 2;"></i>
-                </div>
+                <div class="room-real-photo photo-bienvenue" title="Suite Bienvenue Pop Pylones x Barrière"></div>
                 <div class="chambre-body">
                     <div>
                         <h3>Suite "Bienvenue Pop"</h3>
                         <div class="chambre-price-tag">280 € <span style="font-size:0.85rem; color:#888; font-weight:normal;">/ nuit</span></div>
                         <ul class="chambre-features">
-                            <li><i class="fa-solid fa-check"></i> Salon privé avec fauteuils magenta et jaune canari</li>
-                            <li><i class="fa-solid fa-check"></i> Suspensions cloches colorées Pylones</li>
-                            <li><i class="fa-solid fa-check"></i> Enseigne lumineuse néon "Bienvenue ♡"</li>
-                            <li><i class="fa-solid fa-check"></i> Dressing ouvert en bois blond et orange</li>
+                            <li><i class="fa-solid fa-check"></i> Enseigne dorée en relief "PYLONES x BARRIÈRE"</li>
+                            <li><i class="fa-solid fa-check"></i> Suspensions cloches colorées en mosaïque de verre</li>
+                            <li><i class="fa-solid fa-check"></i> Fauteuils velours fuchsia & jaune canari</li>
+                            <li><i class="fa-solid fa-check"></i> Table basse 'Bienvenue ♡' & sol terrazzo design</li>
                         </ul>
                     </div>
                     <div>
@@ -402,21 +385,18 @@
                 </div>
             </div>
 
-            <!-- CARTE 3 : BULLE ACIDULÉE -->
+            <!-- CARTE 3 : BULLE ACIDULÉE (PHOTO RÉELLE DE DROITE) -->
             <div class="chambre-card">
-                <div class="room-visual" style="background-color: #EBF9FC;">
-                    <div class="dots-bg" style="opacity: 0.7;"></div>
-                    <i class="fa-solid fa-shower" style="font-size: 4rem; color: var(--pylones-cyan); z-index: 2;"></i>
-                </div>
+                <div class="room-real-photo photo-bulle" title="Chambre Deluxe Bulle Acidulée"></div>
                 <div class="chambre-body">
                     <div>
                         <h3>Chambre Deluxe "Bulle Acidulée"</h3>
                         <div class="chambre-price-tag">210 € <span style="font-size:0.85rem; color:#888; font-weight:normal;">/ nuit</span></div>
                         <ul class="chambre-features">
-                            <li><i class="fa-solid fa-check"></i> Salle d'eau en carrelage blanc et gros pois</li>
-                            <li><i class="fa-solid fa-check"></i> Grand miroir rond rétroéclairé LED</li>
-                            <li><i class="fa-solid fa-check"></i> Serviettes assorties fuchsia, orange et jaune</li>
-                            <li><i class="fa-solid fa-check"></i> Distributeurs de savon Pylones créatifs</li>
+                            <li><i class="fa-solid fa-check"></i> Mur en carrelage blanc à gros pois colorés</li>
+                            <li><i class="fa-solid fa-check"></i> Grand miroir rond entouré d'ampoules de loge</li>
+                            <li><i class="fa-solid fa-check"></i> Vasque carrelée mosaïque multicolore rétro</li>
+                            <li><i class="fa-solid fa-check"></i> Flacons & trousse de toilette de voyage Pylones</li>
                         </ul>
                     </div>
                     <div>
@@ -467,7 +447,7 @@
         </div>
     </section>
 
-    <!-- SECTION 2 : LE CASINO BARRIÈRE (DESIGN EXACT CARTES PHOTOS + MACHINE À SOUS) -->
+    <!-- SECTION 2 : LE CASINO BARRIÈRE -->
     <section id="casino-barriere" class="section-barriere">
         <div class="barriere-header">
             <h2>Le Casino Barrière</h2>
@@ -500,7 +480,7 @@
             </div>
         </div>
 
-        <!-- MACHINE À SOUS INTERACTIVE DE JEU -->
+        <!-- MACHINE À SOUS INTERACTIVE -->
         <div class="slot-machine-container">
             <h3 style="font-family:'Playfair Display', serif; font-size: 1.8rem; color: var(--barriere-gold);">La Machine Électronique Barrière</h3>
             <p style="color: #aaa; font-size: 0.9rem; margin-top: 5px;">Essayez vos jetons offerts !</p>
@@ -542,7 +522,7 @@
         </p>
     </footer>
 
-    <!-- MODAL DE RÉSERVATION INTÉRACTIF -->
+    <!-- MODAL DE RÉSERVATION -->
     <div class="modal-overlay" id="booking-modal">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal('booking-modal')">✕</button>
@@ -583,7 +563,7 @@
         </div>
     </div>
 
-    <!-- MODAL DU PANIER BOUTIQUE -->
+    <!-- MODAL DU PANIER -->
     <div class="modal-overlay" id="cart-modal">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal('cart-modal')">✕</button>
@@ -599,7 +579,7 @@
         </div>
     </div>
 
-    <!-- SCRIPTS INTERACTIFS -->
+    <!-- SCRIPTS -->
     <script>
         const today = new Date();
         const tomorrow = new Date();
@@ -703,7 +683,7 @@
             alert("✨ Merci pour vos achats Pylones ! Votre commande sera livrée dans votre chambre.");
         }
 
-        /* MACHINE À SOUS BARRIÈRE */
+        /* MACHINE À SOUS */
         let chips = 500;
         const symbols = ['🍒', '🍋', '🔔', '💎', '7️⃣'];
 
