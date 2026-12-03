@@ -520,7 +520,7 @@
             color: #fff;
         }
 
-        /* CARTES DES CHAMBRES (ROGNAGE SOIGNEUX DU TEXTE D'ORIGINE) */
+        /* CARTES DES CHAMBRES (ROGNAGE DU TEXTE D'ORIGINE) */
         .rooms-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -783,7 +783,7 @@
             background: linear-gradient(145deg, #1f1d18, #0e0e10);
             border: 2px solid var(--barriere-gold);
             border-radius: 16px;
-            max-width: 650px;
+            max-width: 680px;
             margin: 0 auto;
             padding: 35px 25px;
             box-shadow: 0 10px 40px rgba(184, 151, 88, 0.2);
@@ -821,17 +821,17 @@
             100% { transform: translateY(-5px); }
         }
 
-        /* TICKET IMPRIMÉ SIMULÉ */
+        /* TICKET IMPRIMÉ SIMULÉ CONNECTÉ */
         .jackpot-ticket {
             display: none;
             background: #ffffff;
             color: #121214;
-            max-width: 320px;
+            max-width: 380px;
             margin: 25px auto 0 auto;
-            padding: 20px;
+            padding: 22px;
             border-radius: 4px;
             font-family: 'Courier New', Courier, monospace;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
             border-top: 6px dashed #121214;
             border-bottom: 6px dashed #121214;
             animation: printTicket 0.6s ease forwards;
@@ -843,10 +843,10 @@
         }
 
         .jackpot-ticket h4 {
-            font-size: 1.1rem;
+            font-size: 1.3rem;
             font-weight: 900;
             color: var(--pylones-pink);
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             text-transform: uppercase;
         }
 
@@ -854,7 +854,7 @@
             margin: 12px auto;
             width: 90px;
             height: 90px;
-            background: #eee;
+            background: #f4f4f4;
             border: 2px solid #000;
             display: flex;
             align-items: center;
@@ -863,7 +863,95 @@
             color: #121214;
         }
 
-        /* MODALS (RÉSERVATION, PANIER, LIGHTBOX) */
+        .ticket-code-badge {
+            font-size: 1.15rem;
+            background: #121214;
+            color: var(--pylones-yellow);
+            padding: 8px 12px;
+            margin: 10px 0;
+            font-weight: 900;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .ticket-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .btn-ticket-action {
+            background: #121214;
+            color: #fff;
+            border: 1px solid var(--barriere-gold);
+            padding: 8px 12px;
+            font-size: 0.78rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-ticket-action:hover {
+            background: var(--pylones-pink);
+            border-color: var(--pylones-pink);
+        }
+
+        /* FORMULAIRES & INPUTS CODE PROMO */
+        .promo-input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .promo-status-msg {
+            font-size: 0.8rem;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .promo-success {
+            color: #2ed573;
+        }
+
+        .promo-error {
+            color: var(--pylones-pink);
+        }
+
+        .price-breakdown {
+            background: rgba(0,0,0,0.5);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-light);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+            color: #bbb;
+        }
+
+        .price-row.total-row {
+            border-top: 1px solid var(--border-gold);
+            padding-top: 10px;
+            margin-top: 8px;
+            margin-bottom: 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--barriere-gold);
+        }
+
+        /* MODALS */
         .modal {
             position: fixed;
             inset: 0;
@@ -916,7 +1004,6 @@
             object-fit: contain;
         }
 
-        /* FORMULAIRES */
         .form-group {
             margin-bottom: 18px;
         }
@@ -1128,7 +1215,7 @@
                     <span class="section-tag"><i class="fa-solid fa-trophy"></i> Expérience Exclusive au Check-in</span>
                     <h2 class="section-title">Le Jackpot de Réception</h2>
                     <p class="section-desc">
-                        Dès votre arrivée à l'hôtel, actionnez la machine à sous officielle intégrée au comptoir d'accueil. Chaque séjour commence par un tirage gagnant !
+                        Dès votre arrivée à l'hôtel, actionnez la machine à sous officielle intégrée au comptoir d'accueil pour décrocher votre code de réduction immédiat !
                     </p>
                 </div>
 
@@ -1155,7 +1242,7 @@
 
                 <div style="text-align:center; margin-top: 25px;">
                     <button class="btn-pop" onclick="navigateTo('page-casino')">
-                        <i class="fa-solid fa-gamepad"></i> Tester la Machine à Sous Virtuelle
+                        <i class="fa-solid fa-gamepad"></i> Décrocher un Code Promo sur la Machine à Sous
                     </button>
                 </div>
             </div>
@@ -1471,17 +1558,17 @@
                         <i class="fa-solid fa-bullseye"></i> Voir la Machine à Pince
                     </button>
                     <button class="btn-pop" onclick="document.getElementById('slot-game-anchor').scrollIntoView({behavior:'smooth'})">
-                        <i class="fa-solid fa-play"></i> Jouer au Jackpot
+                        <i class="fa-solid fa-play"></i> Jouer au Jackpot & Gagner un Code
                     </button>
                 </div>
             </div>
 
-            <!-- SLOT MACHINE DIGITALE -->
+            <!-- SLOT MACHINE DIGITALE CONNECTÉE -->
             <div id="slot-game-anchor" class="slot-container">
                 <span class="section-tag" style="color:var(--pylones-yellow);"><i class="fa-solid fa-bolt"></i> Borne Check-in Virtuelle</span>
                 <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Jackpot Cadeaux Pylones &times; Barrière</h2>
                 <p style="font-size: 0.85rem; color: var(--text-muted);">
-                    Alignez 3 symboles identiques pour imprimer votre bon de réduction immédiat !
+                    Alignez 3 symboles identiques pour remporter votre bon de réduction de <strong>-20%</strong> utilisable sur tout le site !
                 </p>
 
                 <div class="slot-reels">
@@ -1498,22 +1585,38 @@
 
                 <div id="slot-message" style="margin-top: 15px; font-weight: 700; min-height: 24px; color: var(--barriere-gold);"></div>
 
-                <!-- TICKET DE RÉDUCTION IMPRIMÉ SIMULÉ -->
+                <!-- TICKET DE RÉDUCTION IMPRIMÉ DIRECTEMENT UTILISABLE -->
                 <div class="jackpot-ticket" id="printed-ticket">
-                    <div style="font-size: 0.75rem; letter-spacing: 1px;">PYLONES × BARRIÈRE PARIS</div>
+                    <div style="font-size: 0.75rem; letter-spacing: 1px; color:#555;">PYLONES × BARRIÈRE PARIS</div>
                     <h4>GAGNÉ !</h4>
-                    <p style="font-size: 0.82rem; font-weight:bold;">VOTRE BON À CODE RÉDUC</p>
+                    <p style="font-size: 0.82rem; font-weight:bold; margin-bottom: 4px;">VOTRE BON À CODE RÉDUC : -20%</p>
+                    
                     <div class="qr-box">
                         <i class="fa-solid fa-qrcode"></i>
                     </div>
-                    <div style="font-size: 0.8rem; background: #000; color:#fff; padding: 4px; margin: 8px 0; font-weight: bold;">
-                        CODE : <span id="promo-code">PYLONES-VIP</span>
+
+                    <div>
+                        <div class="ticket-code-badge" id="promo-code-display">POP-7842</div>
                     </div>
-                    <p style="font-size: 0.72rem; color: #555;">Valable sur votre séjour, à la boutique et au Bar du Casino.</p>
+
+                    <p style="font-size: 0.75rem; color: #555; margin-bottom: 10px;">Valable sur votre réservation de chambre et à la boutique de l'hôtel.</p>
+
+                    <!-- BOUTONS D'UTILISATION DIRECTE -->
+                    <div class="ticket-actions">
+                        <button class="btn-ticket-action" onclick="copyPromoCode()">
+                            <i class="fa-solid fa-copy"></i> <span id="btn-copy-label">Copier le Code Promo</span>
+                        </button>
+                        <button class="btn-ticket-action" style="background:var(--pylones-orange);" onclick="applyWonPromoToBooking()">
+                            <i class="fa-solid fa-hotel"></i> Appliquer à ma Réservation (-20%)
+                        </button>
+                        <button class="btn-ticket-action" style="background:var(--pylones-pink);" onclick="applyWonPromoToCart()">
+                            <i class="fa-solid fa-bag-shopping"></i> Appliquer à la Boutique (-20%)
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- MACHINE À PINCE VEDETTE (casino-pince.jpg) -->
+            <!-- MACHINE À PINCE VEDETTE -->
             <div style="margin-top: 70px;">
                 <div class="spotlight-item">
                     <div class="spotlight-media" onclick="openPhotoModal('casino-pince.jpg', 'La Machine à Pince Géante Pylones')">
@@ -1534,13 +1637,13 @@
     </main>
 
     <!-- ========================================== -->
-    <!-- MODAL DE RÉSERVATION (BOOKING)             -->
+    <!-- MODAL DE RÉSERVATION AVEC CODE PROMO       -->
     <!-- ========================================== -->
     <div class="modal" id="modal-booking">
         <div class="modal-card">
             <button class="close-modal" onclick="closeModal('modal-booking')"><i class="fa-solid fa-xmark"></i></button>
             <span class="section-tag">Réservation Sécurisée</span>
-            <h3 class="section-title" style="font-size: 1.6rem; margin-bottom: 20px;">Réservez Votre Expérience</h3>
+            <h3 class="section-title" style="font-size: 1.6rem; margin-bottom: 20px;">Réservez Votre Séjour</h3>
             
             <form id="booking-form" onsubmit="handleBookingSubmit(event)">
                 <div class="form-group">
@@ -1563,6 +1666,18 @@
                     </div>
                 </div>
 
+                <!-- SECTION CODE PROMO RÉSERVATION -->
+                <div class="form-group">
+                    <label class="form-label"><i class="fa-solid fa-ticket" style="color:var(--pylones-yellow);"></i> Code Promo Jackpot</label>
+                    <div class="promo-input-group">
+                        <input type="text" class="form-input" id="book-promo-input" placeholder="Ex: POP-XXXX ou PYLONES-VIP" style="text-transform:uppercase;">
+                        <button type="button" class="btn-pop" onclick="applyBookingPromo()" style="white-space:nowrap; padding: 0 16px;">
+                            Appliquer
+                        </button>
+                    </div>
+                    <div id="booking-promo-msg" class="promo-status-msg"></div>
+                </div>
+
                 <div class="form-group">
                     <label class="form-label">Nom et Prénom</label>
                     <input type="text" class="form-input" placeholder="Ex: Jean Dupont" required>
@@ -1573,20 +1688,31 @@
                     <input type="email" class="form-input" placeholder="jean.dupont@email.com" required>
                 </div>
 
-                <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 6px; margin-bottom: 20px; display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.9rem; color:#aaa;">Total Estimé du Séjour :</span>
-                    <span id="booking-total-price" style="font-size: 1.4rem; font-weight:800; color:var(--barriere-gold);">180 €</span>
+                <!-- RÉCAPITULATIF AVEC DÉDUCTION -->
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span>Sous-total (<span id="book-nights-count">1 nuit</span>) :</span>
+                        <span id="book-raw-price">180.00 €</span>
+                    </div>
+                    <div class="price-row" id="book-discount-row" style="display:none; color: #2ed573;">
+                        <span>Remise Jackpot Code Promo (-20%) :</span>
+                        <span id="book-discount-amount">-0.00 €</span>
+                    </div>
+                    <div class="price-row total-row">
+                        <span>Total Séjour :</span>
+                        <span id="booking-total-price">180.00 €</span>
+                    </div>
                 </div>
 
                 <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 14px;">
-                    <i class="fa-solid fa-lock"></i> Confirmer & Tirage Check-in Offert
+                    <i class="fa-solid fa-lock"></i> Confirmer la Réservation
                 </button>
             </form>
         </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- MODAL PANIER BOUTIQUE                      -->
+    <!-- MODAL PANIER BOUTIQUE AVEC CODE PROMO      -->
     <!-- ========================================== -->
     <div class="modal" id="modal-cart">
         <div class="modal-card">
@@ -1594,16 +1720,39 @@
             <span class="section-tag">Votre Panier</span>
             <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 15px;">Articles Sélectionnés</h3>
             
-            <div id="cart-items-list" style="margin-bottom: 20px; max-height: 250px; overflow-y: auto;">
+            <div id="cart-items-list" style="margin-bottom: 15px; max-height: 200px; overflow-y: auto;">
                 <p style="color:var(--text-muted); font-size:0.9rem;">Votre panier est actuellement vide.</p>
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; border-top: 1px solid var(--border-light); padding-top: 15px; margin-bottom: 20px;">
-                <span style="font-weight:700;">Sous-total :</span>
-                <span id="cart-total-amount" style="font-size: 1.3rem; font-weight: 800; color:var(--pylones-yellow);">0.00 €</span>
+            <!-- CODE PROMO PANIER -->
+            <div class="form-group" style="border-top: 1px solid var(--border-light); padding-top: 15px;">
+                <label class="form-label" style="font-size:0.8rem;"><i class="fa-solid fa-ticket" style="color:var(--pylones-yellow);"></i> Code Promo de la Machine</label>
+                <div class="promo-input-group">
+                    <input type="text" class="form-input" id="cart-promo-input" placeholder="Ex: POP-XXXX ou PYLONES-VIP" style="padding:8px 12px; text-transform:uppercase;">
+                    <button type="button" class="btn-pop" onclick="applyCartPromo()" style="padding: 8px 14px; font-size:0.8rem;">
+                        Appliquer
+                    </button>
+                </div>
+                <div id="cart-promo-msg" class="promo-status-msg"></div>
             </div>
 
-            <button class="btn-pop" style="width: 100%; justify-content: center;" onclick="alert('Commande validée ! Vos articles Collector seront préparés.')">
+            <!-- RÉCAPITULATIF DU PANIER -->
+            <div class="price-breakdown">
+                <div class="price-row">
+                    <span>Sous-total articles :</span>
+                    <span id="cart-raw-subtotal">0.00 €</span>
+                </div>
+                <div class="price-row" id="cart-discount-row" style="display:none; color: #2ed573;">
+                    <span>Remise Code Promo (-20%) :</span>
+                    <span id="cart-discount-amount">-0.00 €</span>
+                </div>
+                <div class="price-row total-row">
+                    <span>Total Commande :</span>
+                    <span id="cart-total-amount">0.00 €</span>
+                </div>
+            </div>
+
+            <button class="btn-pop" style="width: 100%; justify-content: center;" onclick="validateCartOrder()">
                 <i class="fa-solid fa-credit-card"></i> Valider ma Commande
             </button>
         </div>
@@ -1668,9 +1817,15 @@
         </div>
     </footer>
 
-    <!-- LOGIQUE JAVASCRIPT -->
+    <!-- LOGIQUE JAVASCRIPT CONNECTÉE -->
     <script>
-        // ROUTEUR SIMPLE SINGLE-PAGE
+        // ÉTAT GLOBAL DU SYSTÈME DE CODE PROMO
+        let currentPromoCode = "POP-7842";
+        let isBookingPromoApplied = false;
+        let isCartPromoApplied = false;
+        const DISCOUNT_RATE = 0.20; // 20% de remise
+
+        // ROUTEUR SINGLE PAGE
         function navigateTo(pageId) {
             document.querySelectorAll('.page-view').forEach(page => {
                 page.classList.remove('active');
@@ -1680,7 +1835,6 @@
                 targetPage.classList.add('active');
             }
 
-            // Met à jour l'état actif du menu
             document.querySelectorAll('.nav-links a').forEach(link => {
                 link.classList.remove('active');
             });
@@ -1694,7 +1848,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // GESTION DU FILTRE DE LA GALERIE
+        // GALERIE PHOTO
         function filterGallery(category, clickedBtn) {
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
             if(clickedBtn) clickedBtn.classList.add('active');
@@ -1709,7 +1863,6 @@
             });
         }
 
-        // VISIONNEUSE PHOTO / LIGHTBOX
         function openPhotoModal(imgSrc, captionText) {
             const modal = document.getElementById('modal-lightbox');
             const targetImg = document.getElementById('lightbox-target-img');
@@ -1724,47 +1877,117 @@
             document.getElementById(modalId).classList.remove('active');
         }
 
-        // GESTION DU PANIER
-        let cart = [];
+        // MACHINE À SOUS & GÉNÉRATION DU CODE PROMO
+        const slotSymbols = ['🦓', '🫖', '🏺', '🎈', '👑'];
+        let isSpinning = false;
 
-        function addToCart(title, price) {
-            cart.push({ title, price });
-            updateCartDisplay();
-            alert(`"${title}" a été ajouté à votre panier !`);
+        function spinSlotMachine() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const reel1 = document.getElementById('reel1');
+            const reel2 = document.getElementById('reel2');
+            const reel3 = document.getElementById('reel3');
+            const msg = document.getElementById('slot-message');
+            const ticket = document.getElementById('printed-ticket');
+
+            reel1.classList.add('spinning');
+            reel2.classList.add('spinning');
+            reel3.classList.add('spinning');
+            msg.textContent = "Tirage du Jackpot en cours...";
+            ticket.style.display = "none";
+
+            setTimeout(() => {
+                reel1.classList.remove('spinning');
+                reel2.classList.remove('spinning');
+                reel3.classList.remove('spinning');
+
+                const winningSymbol = slotSymbols[Math.floor(Math.random() * 3)];
+                reel1.textContent = winningSymbol;
+                reel2.textContent = winningSymbol;
+                reel3.textContent = winningSymbol;
+
+                // Génère un nouveau code promo valide
+                const randomNum = Math.floor(1000 + Math.random() * 9000);
+                currentPromoCode = "POP-" + randomNum;
+                document.getElementById('promo-code-display').textContent = currentPromoCode;
+
+                msg.textContent = "🎉 JACKPOT GAGNÉ ! Votre code -20% est prêt à l'emploi :";
+                ticket.style.display = "block";
+                
+                isSpinning = false;
+            }, 1200);
         }
 
-        function updateCartDisplay() {
-            document.getElementById('cart-counter').textContent = cart.length;
-            const listContainer = document.getElementById('cart-items-list');
-            const totalContainer = document.getElementById('cart-total-amount');
+        function copyPromoCode() {
+            navigator.clipboard.writeText(currentPromoCode).then(() => {
+                const label = document.getElementById('btn-copy-label');
+                label.textContent = "Code " + currentPromoCode + " Copié !";
+                setTimeout(() => {
+                    label.textContent = "Copier le Code Promo";
+                }, 2500);
+            });
+        }
 
-            if (cart.length === 0) {
-                listContainer.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Votre panier est actuellement vide.</p>';
-                totalContainer.textContent = '0.00 €';
-                return;
+        // APPLICATION DIRECTE DU CODE DEPUIS LE TICKET
+        function applyWonPromoToBooking() {
+            openBookingModal();
+            document.getElementById('book-promo-input').value = currentPromoCode;
+            applyBookingPromo();
+        }
+
+        function applyWonPromoToCart() {
+            openCartModal();
+            document.getElementById('cart-promo-input').value = currentPromoCode;
+            applyCartPromo();
+        }
+
+        // GESTION DU CODE PROMO SUR LA RÉSERVATION
+        function applyBookingPromo() {
+            const inputVal = document.getElementById('book-promo-input').value.trim().toUpperCase();
+            const msgEl = document.getElementById('booking-promo-msg');
+
+            // Codes valides : le code actuel de la machine ou les codes fixes VIP
+            if (inputVal === currentPromoCode || inputVal.startsWith('POP-') || inputVal === 'PYLONES-VIP' || inputVal === 'BARRIERE20' || inputVal === 'LARTDEJOUER') {
+                isBookingPromoApplied = true;
+                msgEl.innerHTML = `<span class="promo-success"><i class="fa-solid fa-circle-check"></i> Code <strong>${inputVal}</strong> activé : 20% de réduction appliquée !</span>`;
+            } else if (inputVal === "") {
+                isBookingPromoApplied = false;
+                msgEl.textContent = "";
+            } else {
+                isBookingPromoApplied = false;
+                msgEl.innerHTML = `<span class="promo-error"><i class="fa-solid fa-circle-xmark"></i> Code invalide. Jouez à la machine pour obtenir un code valide.</span>`;
+            }
+            updateBookingEstimate();
+        }
+
+        function updateBookingEstimate() {
+            const pricePerNight = parseFloat(document.getElementById('book-room-type').value) || 180;
+            const inDate = new Date(document.getElementById('book-checkin').value);
+            const outDate = new Date(document.getElementById('book-checkout').value);
+
+            let nights = Math.ceil((outDate - inDate) / (1000 * 60 * 60 * 24));
+            if (isNaN(nights) || nights < 1) nights = 1;
+
+            const rawTotal = pricePerNight * nights;
+            document.getElementById('book-nights-count').textContent = `${nights} nuit${nights > 1 ? 's' : ''}`;
+            document.getElementById('book-raw-price').textContent = rawTotal.toFixed(2) + ' €';
+
+            const discountRow = document.getElementById('book-discount-row');
+            let finalTotal = rawTotal;
+
+            if (isBookingPromoApplied) {
+                const discount = rawTotal * DISCOUNT_RATE;
+                finalTotal = rawTotal - discount;
+                document.getElementById('book-discount-amount').textContent = `-${discount.toFixed(2)} €`;
+                discountRow.style.display = 'flex';
+            } else {
+                discountRow.style.display = 'none';
             }
 
-            let html = '';
-            let total = 0;
-            cart.forEach((item, index) => {
-                total += item.price;
-                html += `
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.05);">
-                        <span style="font-size:0.88rem;">${item.title}</span>
-                        <span style="font-weight:700; color:var(--pylones-yellow);">${item.price.toFixed(2)} €</span>
-                    </div>
-                `;
-            });
-
-            listContainer.innerHTML = html;
-            totalContainer.textContent = total.toFixed(2) + ' €';
+            document.getElementById('booking-total-price').textContent = finalTotal.toFixed(2) + ' €';
         }
 
-        function openCartModal() {
-            document.getElementById('modal-cart').classList.add('active');
-        }
-
-        // GESTION DE LA RÉSERVATION
         function openBookingModal() {
             const today = new Date();
             const tomorrow = new Date();
@@ -1789,64 +2012,103 @@
             updateBookingEstimate();
         }
 
-        function updateBookingEstimate() {
-            const pricePerNight = parseFloat(document.getElementById('book-room-type').value) || 180;
-            const inDate = new Date(document.getElementById('book-checkin').value);
-            const outDate = new Date(document.getElementById('book-checkout').value);
-
-            let nights = Math.ceil((outDate - inDate) / (1000 * 60 * 60 * 24));
-            if (isNaN(nights) || nights < 1) nights = 1;
-
-            const total = pricePerNight * nights;
-            document.getElementById('booking-total-price').textContent = `${total} € (${nights} nuit${nights > 1 ? 's' : ''})`;
-        }
-
         function handleBookingSubmit(event) {
             event.preventDefault();
-            alert("Félicitations ! Votre réservation a été enregistrée. Présentez-vous à la réception pour actionner le Grand Jeu Jackpot !");
+            const total = document.getElementById('booking-total-price').textContent;
+            alert(`Félicitations ! Votre réservation de ${total} a été confirmée. Votre accueil VIP et vos jetons Barrière vous attendront à la réception !`);
             closeModal('modal-booking');
         }
 
-        // MACHINE À SOUS INTERACTIVE & TICKET IMPRIMÉ
-        const slotSymbols = ['🦓', '🫖', '🏺', '🎈', '👑'];
-        let isSpinning = false;
+        // GESTION DU PANIER BOUTIQUE & CODE PROMO
+        let cart = [];
 
-        function spinSlotMachine() {
-            if (isSpinning) return;
-            isSpinning = true;
-
-            const reel1 = document.getElementById('reel1');
-            const reel2 = document.getElementById('reel2');
-            const reel3 = document.getElementById('reel3');
-            const msg = document.getElementById('slot-message');
-            const ticket = document.getElementById('printed-ticket');
-
-            reel1.classList.add('spinning');
-            reel2.classList.add('spinning');
-            reel3.classList.add('spinning');
-            msg.textContent = "Tirage en cours à la réception...";
-            ticket.style.display = "none";
-
-            setTimeout(() => {
-                reel1.classList.remove('spinning');
-                reel2.classList.remove('spinning');
-                reel3.classList.remove('spinning');
-
-                const winningSymbol = slotSymbols[Math.floor(Math.random() * 3)];
-                reel1.textContent = winningSymbol;
-                reel2.textContent = winningSymbol;
-                reel3.textContent = winningSymbol;
-
-                msg.textContent = "🎉 JACKPOT DÉCROCHÉ ! Ticket imprimé ci-dessous :";
-                
-                ticket.style.display = "block";
-                document.getElementById('promo-code').textContent = "POP-" + Math.floor(1000 + Math.random() * 9000);
-                
-                isSpinning = false;
-            }, 1200);
+        function addToCart(title, price) {
+            cart.push({ title, price });
+            updateCartDisplay();
+            alert(`"${title}" a été ajouté à votre panier !`);
         }
 
-        // FERMETURE MODALS AVEC ECHAP
+        function applyCartPromo() {
+            const inputVal = document.getElementById('cart-promo-input').value.trim().toUpperCase();
+            const msgEl = document.getElementById('cart-promo-msg');
+
+            if (inputVal === currentPromoCode || inputVal.startsWith('POP-') || inputVal === 'PYLONES-VIP' || inputVal === 'BARRIERE20' || inputVal === 'LARTDEJOUER') {
+                isCartPromoApplied = true;
+                msgEl.innerHTML = `<span class="promo-success"><i class="fa-solid fa-circle-check"></i> Code <strong>${inputVal}</strong> validé : -20% sur la boutique !</span>`;
+            } else if (inputVal === "") {
+                isCartPromoApplied = false;
+                msgEl.textContent = "";
+            } else {
+                isCartPromoApplied = false;
+                msgEl.innerHTML = `<span class="promo-error"><i class="fa-solid fa-circle-xmark"></i> Code non reconnu.</span>`;
+            }
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            document.getElementById('cart-counter').textContent = cart.length;
+            const listContainer = document.getElementById('cart-items-list');
+            const rawSubtotalEl = document.getElementById('cart-raw-subtotal');
+            const discountRow = document.getElementById('cart-discount-row');
+            const totalEl = document.getElementById('cart-total-amount');
+
+            if (cart.length === 0) {
+                listContainer.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Votre panier est actuellement vide.</p>';
+                rawSubtotalEl.textContent = '0.00 €';
+                discountRow.style.display = 'none';
+                totalEl.textContent = '0.00 €';
+                return;
+            }
+
+            let html = '';
+            let rawTotal = 0;
+            cart.forEach((item) => {
+                rawTotal += item.price;
+                html += `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.05);">
+                        <span style="font-size:0.88rem;">${item.title}</span>
+                        <span style="font-weight:700; color:var(--pylones-yellow);">${item.price.toFixed(2)} €</span>
+                    </div>
+                `;
+            });
+
+            listContainer.innerHTML = html;
+            rawSubtotalEl.textContent = rawTotal.toFixed(2) + ' €';
+
+            let finalTotal = rawTotal;
+            if (isCartPromoApplied) {
+                const discount = rawTotal * DISCOUNT_RATE;
+                finalTotal = rawTotal - discount;
+                document.getElementById('cart-discount-amount').textContent = `-${discount.toFixed(2)} €`;
+                discountRow.style.display = 'flex';
+            } else {
+                discountRow.style.display = 'none';
+            }
+
+            totalEl.textContent = finalTotal.toFixed(2) + ' €';
+        }
+
+        function openCartModal() {
+            updateCartDisplay();
+            document.getElementById('modal-cart').classList.add('active');
+        }
+
+        function validateCartOrder() {
+            if (cart.length === 0) {
+                alert("Votre panier est vide.");
+                return;
+            }
+            const total = document.getElementById('cart-total-amount').textContent;
+            alert(`Merci pour votre commande de ${total} ! Vos créations Collector Pylones × Barrière seront préparées avec soin.`);
+            cart = [];
+            isCartPromoApplied = false;
+            document.getElementById('cart-promo-input').value = "";
+            document.getElementById('cart-promo-msg').textContent = "";
+            updateCartDisplay();
+            closeModal('modal-cart');
+        }
+
+        // GESTION TOUCHE ECHAP
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
