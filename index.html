@@ -111,7 +111,7 @@
             padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-weight: 600;
         }
 
-        /* --- SECTION 1 : HÔTEL PYLONES (PHOTOS VERTICALES ENTIÈRES) --- */
+        /* --- SECTION 1 : HÔTEL PYLONES (CADRAGE PARFAIT SANS TEXTE DU BAS) --- */
         .section-pylones { padding: 60px 50px 90px; background-color: #ffffff; }
         .pylones-header { text-align: center; max-width: 800px; margin: 0 auto 60px; }
         .pylones-header h2 { font-size: 3rem; font-weight: 900; color: #111; margin-bottom: 15px; }
@@ -125,12 +125,12 @@
         }
         .chambre-card:hover { transform: translateY(-5px); }
 
-        /* NOUVEAU CADRAGE PARFAIT : Format vertical agrandi pour voir TOUTE l'image */
+        /* NOUVEAU CADRAGE NETTOYÉ : Rogne totalement le texte en bas tout en montrant l'entièreté de la pièce */
         .room-real-photo {
-            height: 440px; /* Hauteur augmentée pour révéler toute la chambre */
+            height: 425px;
             width: 100%;
             background-image: url('chambres.png');
-            background-size: 300% 108%; /* Ajusté pour masquer la barre de texte en bas */
+            background-size: 301% 114%; /* Zoom vertical suffisant pour cacher complètement le texte */
             background-repeat: no-repeat;
             border-bottom: 4px solid var(--pylones-orange);
             background-color: #eee;
@@ -154,7 +154,7 @@
             color: var(--pylones-orange); margin-bottom: 20px;
         }
 
-        /* --- NOUVELLE SECTION : IMMERSION DANS L'ÉTABLISSEMENT --- */
+        /* --- SECTION : IMMERSION DANS L'ÉTABLISSEMENT --- */
         .section-etablissement {
             padding: 80px 50px;
             background-color: #FFF9F6;
@@ -326,7 +326,7 @@
             .hero-left, .hero-right { padding: 40px 25px; }
             .quick-booking-bar { flex-direction: column; }
             .banner-fusion { flex-direction: column; text-align: center; gap: 20px; }
-            .room-real-photo { height: 350px; }
+            .room-real-photo { height: 340px; }
         }
     </style>
 </head>
@@ -401,7 +401,7 @@
         </div>
     </div>
 
-    <!-- SECTION 1 : HÔTEL PYLONES (PHOTOS VERTICALES ENTIÈRES) -->
+    <!-- SECTION 1 : HÔTEL PYLONES -->
     <section id="hotel-pylones" class="section-pylones">
         <div class="pylones-header">
             <span class="tag-pylones-hotel">HÔTEL PYLONES PARIS</span>
@@ -410,7 +410,7 @@
         </div>
 
         <div class="grid-chambres">
-            <!-- CARTE 1 : MADAME LUNETTES (PHOTO ENTIÈRE) -->
+            <!-- CARTE 1 : MADAME LUNETTES -->
             <div class="chambre-card">
                 <div class="room-real-photo photo-lunettes" title="Chambre Madame Lunettes Pylones"></div>
                 <div class="chambre-body">
@@ -433,7 +433,7 @@
                 </div>
             </div>
 
-            <!-- CARTE 2 : SUITE BIENVENUE POP (PHOTO ENTIÈRE) -->
+            <!-- CARTE 2 : SUITE BIENVENUE POP -->
             <div class="chambre-card">
                 <div class="room-real-photo photo-bienvenue" title="Suite Bienvenue Pop Pylones x Barrière"></div>
                 <div class="chambre-body">
@@ -456,7 +456,7 @@
                 </div>
             </div>
 
-            <!-- CARTE 3 : BULLE ACIDULÉE (PHOTO ENTIÈRE) -->
+            <!-- CARTE 3 : BULLE ACIDULÉE -->
             <div class="chambre-card">
                 <div class="room-real-photo photo-bulle" title="Chambre Deluxe Bulle Acidulée"></div>
                 <div class="chambre-body">
@@ -481,7 +481,7 @@
         </div>
     </section>
 
-    <!-- NOUVELLE SECTION : IMMERSION DANS L'ÉTABLISSEMENT -->
+    <!-- SECTION : IMMERSION DANS L'ÉTABLISSEMENT -->
     <section id="etablissement" class="section-etablissement">
         <div class="etablissement-wrapper">
             <div class="etablissement-image-box">
