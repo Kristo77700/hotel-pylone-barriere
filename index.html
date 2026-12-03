@@ -150,47 +150,70 @@
         .poster-story h2 { font-size: 2.7rem; font-weight: 900; line-height: 1.2; margin-bottom: 20px; color: #111; }
         .poster-story p { font-size: 1.05rem; color: #555; line-height: 1.8; margin-bottom: 20px; }
 
+        /* SECTION : LES ESPACES SIGNATURES (3 NOUVELLES IMAGES) */
+        .section-spaces {
+            padding: 80px 50px;
+            background: #ffffff;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .spaces-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .space-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #f2f2f2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .space-card:hover { transform: translateY(-6px); }
+        .space-card-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        .space-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .space-card:hover .space-card-img img { transform: scale(1.06); }
+        .space-card-body { padding: 25px; }
+        .space-card-body h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; color: #111; }
+        .space-card-body p { font-size: 0.95rem; color: #666; line-height: 1.6; }
+
         /* SECTION GENÈSE DU PARTENARIAT */
         .section-why {
-            padding: 80px 50px; background: #ffffff; max-width: 1250px; margin: 0 auto;
+            padding: 80px 50px; background: #FFF9F6; border-top: 1px solid #feebe3;
         }
         .section-header-center { text-align: center; max-width: 800px; margin: 0 auto 50px; }
         .section-header-center h2 { font-size: 2.6rem; font-weight: 900; color: #111; margin-bottom: 15px; }
         .section-header-center p { font-size: 1.1rem; color: #666; line-height: 1.6; }
 
         .why-cards-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1250px; margin: 0 auto;
         }
         .why-card {
-            background: #FFF9F6; border: 2px solid #feebe3; border-radius: 20px; padding: 35px 30px;
+            background: #ffffff; border: 2px solid #feebe3; border-radius: 20px; padding: 35px 30px;
             transition: 0.3s; position: relative; overflow: hidden;
         }
         .why-card:hover { transform: translateY(-5px); border-color: var(--pylones-orange); }
         .why-icon {
-            width: 60px; height: 60px; border-radius: 15px; background: white;
+            width: 60px; height: 60px; border-radius: 15px; background: #FFF2EB;
             display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
             color: var(--pylones-orange); box-shadow: 0 8px 20px rgba(232, 93, 38, 0.15); margin-bottom: 20px;
         }
         .why-card h3 { font-size: 1.4rem; font-weight: 800; color: #111; margin-bottom: 12px; }
         .why-card p { font-size: 0.98rem; color: #666; line-height: 1.6; }
 
-        /* PRÉSENTATION ÉTABLISSEMENT HOME */
-        .section-hotel-showcase {
-            background-color: #FAF9F8; padding: 80px 50px; border-top: 1px solid #eee; border-bottom: 1px solid #eee;
-        }
-        .hotel-showcase-wrap {
-            max-width: 1250px; margin: 0 auto; display: flex; align-items: center; gap: 50px; flex-wrap: wrap;
-        }
-        .hotel-showcase-img {
-            flex: 1.2; min-width: 340px; border-radius: 20px; overflow: hidden;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.12); border: 5px solid #fff;
-        }
-        .hotel-showcase-img img { width: 100%; height: auto; display: block; }
-        .hotel-showcase-text { flex: 1; min-width: 320px; }
-        .hotel-showcase-text h2 { font-size: 2.5rem; font-weight: 900; line-height: 1.2; margin-bottom: 20px; }
-        .hotel-showcase-text p { color: #555; font-size: 1.05rem; line-height: 1.7; margin-bottom: 25px; }
-
-        /* SECTION EXCLUSIVITÉS DU SÉJOUR */
+        /* EXCLUSIVITÉS DU SÉJOUR */
         .section-exclusives {
             padding: 80px 50px; max-width: 1250px; margin: 0 auto;
         }
@@ -307,6 +330,24 @@
         .casino-card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--barriere-gold); margin-bottom: 12px; }
         .casino-card-body p { color: #bbb; font-size: 0.95rem; line-height: 1.6; }
 
+        /* FEATURE MACHINE A PINCE CASINO */
+        .claw-feature-box {
+            background: linear-gradient(135deg, #1c1b1f 0%, #111114 100%);
+            border: 2px solid var(--barriere-gold);
+            border-radius: 20px;
+            max-width: 1250px;
+            margin: 60px auto 0;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+        .claw-img-wrap { flex: 1.1; min-width: 320px; height: 380px; }
+        .claw-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .claw-text-wrap { flex: 1; min-width: 320px; padding: 40px; }
+        .claw-text-wrap h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--barriere-gold); margin-bottom: 15px; }
+        .claw-text-wrap p { color: #ccc; font-size: 1rem; line-height: 1.7; margin-bottom: 20px; }
+
         /* MACHINE À SOUS INTERACTIVE */
         .slot-machine-container {
             background: linear-gradient(145deg, #1f1f26, #141418); border: 3px solid var(--barriere-gold);
@@ -358,6 +399,8 @@
             .hero-home-left, .hero-home-right { padding: 40px 25px; }
             .room-real-photo { height: 340px; }
             .poster-wrapper { flex-direction: column; }
+            .claw-feature-box { flex-direction: column; }
+            .claw-img-wrap { height: 260px; }
         }
     </style>
 </head>
@@ -443,6 +486,50 @@
             </div>
         </section>
 
+        <!-- NOUVELLE SECTION : LES ESPACES SIGNATURES -->
+        <section class="section-spaces">
+            <div class="section-header-center">
+                <span class="tag-pill">EXPÉRIENCE IMMERSIVE</span>
+                <h2>Des Espaces Conçus Pour Émerveiller</h2>
+                <p>Découvrez la fusion magique entre l'architecture haussmannienne, l'élégance Barrière et la fantaisie colorée Pylones.</p>
+            </div>
+
+            <div class="spaces-grid">
+                <!-- CARTE 1 : LOBBY -->
+                <div class="space-card" onclick="openPhotoModal('lobby.jpg', 'Le Grand Lobby Pop & Réception Pylones x Barrière')">
+                    <div class="space-card-img">
+                        <img src="lobby.jpg" alt="Grand Lobby Pylones Barriere">
+                    </div>
+                    <div class="space-card-body">
+                        <h3>Le Grand Lobby « Bocca Pop »</h3>
+                        <p>Accueil sous une cascade de suspensions florales lumineuses, canapé lèvres géant, sculptures d'art et desk multicolore laqué.</p>
+                    </div>
+                </div>
+
+                <!-- CARTE 2 : BAINS -->
+                <div class="space-card" onclick="openPhotoModal('bains.jpg', 'La Suite Bains Pop & Baignoires Écarlates')">
+                    <div class="space-card-img">
+                        <img src="bains.jpg" alt="Espace Bains Pop Art">
+                    </div>
+                    <div class="space-card-body">
+                        <h3>L'Espace Bains & Baignoires Écarlates</h3>
+                        <p>Deux somptueuses baignoires îlots rouge vif, vasques en mosaïque rétro, claustras ajourés et miroirs ronds aux teintes primaires.</p>
+                    </div>
+                </div>
+
+                <!-- CARTE 3 : MACHINE A PINCE CASINO -->
+                <div class="space-card" onclick="openPhotoModal('machine-pince.jpg', 'La Machine à Pince Pylones x Barrière au Casino')">
+                    <div class="space-card-img">
+                        <img src="machine-pince.jpg" alt="Machine a Pince Casino Barriere">
+                    </div>
+                    <div class="space-card-body">
+                        <h3>La Machine à Pince Casino VIP</h3>
+                        <p>Une exclusivité mondiale au cœur des salons de jeu : tentez d'attraper les capsules dorées renfermant des cadeaux Pylones collectors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- POURQUOI CE PARTENARIAT ? -->
         <section class="section-why">
             <div class="section-header-center">
@@ -470,26 +557,6 @@
             </div>
         </section>
 
-        <!-- PRÉSENTATION DE L'ÉTABLISSEMENT -->
-        <section class="section-hotel-showcase">
-            <div class="hotel-showcase-wrap">
-                <div class="hotel-showcase-img">
-                    <img src="hotel.png" alt="L'Établissement Pylones x Barrière">
-                </div>
-                <div class="hotel-showcase-text">
-                    <span class="tag-pill">L'Établissement</span>
-                    <h2>Du Lobby aux Boulevards Parisiens</h2>
-                    <p>
-                        Dès votre arrivée, découvrez notre réception en vague laquée orange, nos lampes champignon géantes et nos équipes vêtues de costumes pop chic.
-                    </p>
-                    <p>
-                        L'hôtel dispose de 45 chambres et suites thématiques, d'un Bar à Cocktails acidulés, d'une boutique officielle Pylones et d'un passage privé sécurisé vers les salons de jeux du Casino Barrière.
-                    </p>
-                    <button class="btn-reservation" onclick="openBookingModal()">Réserver votre séjour</button>
-                </div>
-            </div>
-        </section>
-
         <!-- EXCLUSIVITÉS DU SÉJOUR -->
         <section class="section-exclusives">
             <div class="section-header-center">
@@ -502,7 +569,7 @@
                     <i class="fa-solid fa-coins"></i>
                     <div>
                         <h4>50 € de Jetons Casino</h4>
-                        <p>Offerts dès votre arrivée pour tenter votre chance sur les tables de roulette et machines Barrière.</p>
+                        <p>Offerts dès votre arrivée pour tenter votre chance sur les tables de roulette et la Machine à Pince Barrière.</p>
                     </div>
                 </div>
                 <div class="exclusive-item">
@@ -615,42 +682,57 @@
             <div class="section-header-center">
                 <span class="tag-pill">IMMERSION EN IMAGES</span>
                 <h2>Galerie Visuelle de l'Établissement</h2>
-                <p>Parcourez les photographies officielles des chambres, du lobby, de l'ambiance Casino et des affiches d'art.</p>
+                <p>Parcourez les photographies officielles des chambres, du lobby, de l'espace bains et des salons de jeux du Casino.</p>
             </div>
 
             <div class="gallery-filters">
                 <button class="filter-btn active" onclick="filterGallery('all')">Tous les visuels</button>
+                <button class="filter-btn" onclick="filterGallery('hotel')">Lobby & Espaces</button>
+                <button class="filter-btn" onclick="filterGallery('chambres')">Chambres & Bains</button>
                 <button class="filter-btn" onclick="filterGallery('art')">Affiche & Art</button>
-                <button class="filter-btn" onclick="filterGallery('hotel')">L'Établissement</button>
-                <button class="filter-btn" onclick="filterGallery('chambres')">Chambres & Suites</button>
                 <button class="filter-btn" onclick="filterGallery('casino')">Casino Barrière</button>
             </div>
 
             <div class="gallery-grid" id="gallery-container">
-                <!-- AFFICHE DANS LA GALERIE -->
+                <!-- NOUVELLES IMAGES DANS LA GALERIE -->
+                <div class="gallery-item cat-hotel" onclick="openPhotoModal('lobby.jpg', 'Le Grand Lobby Pop avec Canapé Lèvres et Suspensions Florales')">
+                    <img src="lobby.jpg" alt="Lobby de l'Hôtel">
+                    <div class="gallery-caption">Le Grand Lobby « Bocca Pop »</div>
+                </div>
+
+                <div class="gallery-item cat-chambres" onclick="openPhotoModal('bains.jpg', 'L\'Espace Bains & Baignoires Écarlates')">
+                    <img src="bains.jpg" alt="Salle de bain Pop">
+                    <div class="gallery-caption">L'Espace Bains & Baignoires Rouges</div>
+                </div>
+
+                <div class="gallery-item cat-casino" onclick="openPhotoModal('machine-pince.jpg', 'La Machine à Pince Pylones x Barrière au Casino')">
+                    <img src="machine-pince.jpg" alt="Machine à Pince">
+                    <div class="gallery-caption">La Machine à Pince Casino VIP</div>
+                </div>
+
                 <div class="gallery-item cat-art" onclick="openPhotoModal('affiche.jpg', 'L\'Affiche Officielle de la Collaboration - L\'Art de Jouer')">
                     <img src="affiche.jpg" alt="Affiche Officielle">
                     <div class="gallery-caption">L'Affiche « L'Art de Jouer »</div>
                 </div>
+
                 <div class="gallery-item cat-hotel" onclick="openPhotoModal('hotel.png', 'L\'Établissement et la Réception Pylones Paris')">
                     <img src="hotel.png" alt="Établissement">
                     <div class="gallery-caption">Façade & Accueil de l'Hôtel</div>
                 </div>
+
                 <div class="gallery-item cat-chambres" onclick="openPhotoModal('chambres.png', 'Chambres & Suites Pop Art')">
                     <img src="chambres.png" alt="Chambres">
                     <div class="gallery-caption">Les 3 Univers des Chambres</div>
                 </div>
+
                 <div class="gallery-item cat-casino" onclick="openPhotoModal('https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=1000&q=80', 'Les Salons de Jeux du Casino')">
                     <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=800&q=80" alt="Casino">
                     <div class="gallery-caption">Table de Roulette Anglaise</div>
                 </div>
+
                 <div class="gallery-item cat-casino" onclick="openPhotoModal('https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=1000&q=80', 'Parc Machines à Sous')">
                     <img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?auto=format&fit=crop&w=800&q=80" alt="Slots">
                     <div class="gallery-caption">Machines à Sous Barrière</div>
-                </div>
-                <div class="gallery-item cat-casino" onclick="openPhotoModal('https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1000&q=80', 'Salon VIP')">
-                    <img src="https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=800&q=80" alt="Lounge VIP">
-                    <div class="gallery-caption">Le Salon d'Honneur VIP</div>
                 </div>
             </div>
         </section>
@@ -715,10 +797,25 @@
         <section class="section-barriere">
             <div class="barriere-header">
                 <h2>Le Casino Barrière</h2>
-                <p>L'excellence des jeux de table et machines à sous à deux pas de votre suite.</p>
+                <p>L'excellence des jeux de table, machines à sous et attractions exclusives à deux pas de votre suite.</p>
             </div>
 
-            <div class="grid-casino">
+            <!-- NOUVELLE ENCART : LA MACHINE À PINCE COLLECTOR -->
+            <div class="claw-feature-box">
+                <div class="claw-img-wrap" onclick="openPhotoModal('machine-pince.jpg', 'La Machine à Pince Pylones x Barrière')">
+                    <img src="machine-pince.jpg" alt="Machine à Pince Casino">
+                </div>
+                <div class="claw-text-wrap">
+                    <span class="tag-pill" style="background: var(--barriere-gold); color: #000;">ATTRACTION EXCLUSIVE</span>
+                    <h3>La Machine à Pince Pylones × Barrière</h3>
+                    <p>
+                        Sous les lustres en cristal du Casino, découvrez une attraction inédite : insérez votre jeton offert et tentez d'attraper les sphères lumineuses abritant des objets d'art Pylones, des carafes design et des pass VIP.
+                    </p>
+                    <button class="btn-reservation" onclick="openBookingModal()">Obtenir vos jetons offerts</button>
+                </div>
+            </div>
+
+            <div class="grid-casino" style="margin-top: 40px;">
                 <div class="casino-card">
                     <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=600&q=80" alt="Roulette Barrière">
                     <div class="casino-card-body">
@@ -846,9 +943,9 @@
 
     <!-- MODAL APERÇU PHOTO -->
     <div class="modal-overlay" id="photo-modal">
-        <div class="modal-content" style="max-width:800px; padding:20px; text-align:center;">
+        <div class="modal-content" style="max-width:850px; padding:20px; text-align:center;">
             <button class="modal-close" onclick="closeModal('photo-modal')">✕</button>
-            <img id="photo-modal-img" src="" style="width:100%; max-height:70vh; object-fit:contain; border-radius:10px;">
+            <img id="photo-modal-img" src="" style="width:100%; max-height:72vh; object-fit:contain; border-radius:10px;">
             <h4 id="photo-modal-title" style="margin-top:15px; font-size:1.2rem; color:#222;"></h4>
         </div>
     </div>
