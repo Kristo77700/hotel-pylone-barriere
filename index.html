@@ -2,9 +2,11 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Viewport optimisé Mobile avec support des encoches iPhone (Safe Area) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Hôtel Pylones Paris & Casino Barrière | L'Art de Jouer</title>
   <meta name="description" content="L'alliance exclusive entre le raffinement Barrière et l'audace pop Pylones. Palace 5 étoiles, casino glamour, check-in jackpot et boutique collector à Paris.">
+  <meta name="theme-color" content="#090813">
 
   <!-- Typographies Google : Montserrat (Moderne/Pop) & Playfair Display (Luxe Barrière) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +18,7 @@
 
   <style>
     /* ==========================================================================
-       VARIABLES DE DESIGN & THÈME HYBRIDE PERMANENT (LUXE BARRIÈRE × AUDACE PYLONES)
+       VARIABLES DE DESIGN & THÈME HYBRIDE (BARRIÈRE × PYLONES)
        ========================================================================== */
     :root {
       /* Luxe Barrière */
@@ -37,7 +39,7 @@
       --pop-purple: #9b26b6;
       --pop-gradient: linear-gradient(90deg, #e6007e, #f39200, #ffed00, #78be20, #009fe3, #9b26b6);
 
-      /* Typographie & Effets */
+      /* Typographie & UI */
       --font-serif: 'Playfair Display', Georgia, serif;
       --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       --text-white: #ffffff;
@@ -53,11 +55,12 @@
       --transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
-    /* Reset & Base */
+    /* Reset & Base mobile-friendly */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -71,6 +74,7 @@
       font-family: var(--font-sans);
       line-height: 1.6;
       overflow-x: hidden;
+      width: 100%;
       background-image: 
         radial-gradient(circle at 10% 20%, rgba(230, 0, 126, 0.05) 0%, transparent 40%),
         radial-gradient(circle at 90% 70%, rgba(0, 159, 227, 0.05) 0%, transparent 40%),
@@ -81,6 +85,12 @@
       text-decoration: none;
       color: inherit;
       transition: var(--transition);
+      touch-action: manipulation;
+    }
+
+    button {
+      touch-action: manipulation;
+      font-family: inherit;
     }
 
     img {
@@ -89,7 +99,7 @@
       display: block;
     }
 
-    button, input, select {
+    input, select {
       font-family: inherit;
     }
 
@@ -97,7 +107,7 @@
       width: 100%;
       max-width: 1360px;
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 24px;
     }
 
     /* Ruban signature Pop arc-en-ciel */
@@ -116,7 +126,7 @@
     }
 
     /* ==========================================================================
-       HEADER & NAVIGATION (AÉRÉ, SANS COLLISION NI RETOURS BRUTAUX)
+       HEADER & NAVIGATION (RESPONSIVE & MOBILE-FIRST)
        ========================================================================== */
     .site-header {
       position: sticky;
@@ -135,17 +145,17 @@
       align-items: center;
       justify-content: space-between;
       height: 90px;
-      gap: 24px;
+      gap: 20px;
     }
 
-    /* Bloc Logo avec séparateur pour empêcher toute collision */
+    /* Bloc Logo */
     .brand-logo {
       display: flex;
       align-items: center;
       gap: 14px;
       flex-shrink: 0;
       text-decoration: none;
-      padding-right: 28px;
+      padding-right: 24px;
       border-right: 1px solid rgba(223, 183, 108, 0.25);
     }
 
@@ -166,14 +176,14 @@
     .logo-text-group {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .brand-title {
       font-family: var(--font-serif);
       font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -201,12 +211,12 @@
       font-weight: 500;
     }
 
-    /* Menu de navigation fluide & centré */
+    /* Menu Bureau */
     .main-nav {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 22px;
+      gap: 20px;
       flex: 1 1 auto;
       flex-wrap: nowrap;
     }
@@ -219,7 +229,7 @@
       color: var(--text-muted);
       position: relative;
       padding: 10px 4px;
-      white-space: nowrap; /* EMPÊCHE TOUT RETOUR À LA LIGNE INTEMPESTIF */
+      white-space: nowrap;
       display: inline-block;
       transition: var(--transition);
     }
@@ -243,11 +253,11 @@
       width: 100%;
     }
 
-    /* Actions à droite */
+    /* Actions Droite */
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-shrink: 0;
     }
 
@@ -297,7 +307,7 @@
       font-size: 0.85rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      padding: 12px 26px;
+      padding: 12px 24px;
       border-radius: var(--radius-full);
       border: none;
       cursor: pointer;
@@ -321,7 +331,7 @@
       font-size: 0.85rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      padding: 12px 26px;
+      padding: 12px 24px;
       border-radius: var(--radius-full);
       border: none;
       cursor: pointer;
@@ -339,36 +349,38 @@
       box-shadow: 0 8px 25px rgba(230, 0, 126, 0.5);
     }
 
-    /* Bouton burger pour mobile */
+    /* Bouton Hamburger & Tiroir Mobile */
     .mobile-nav-toggle {
       display: none;
-      background: none;
+      background: var(--bg-surface-elevated);
       border: 1px solid var(--border-gold);
       color: var(--gold-light);
       width: 44px;
       height: 44px;
-      border-radius: 10px;
-      font-size: 1.2rem;
+      border-radius: 12px;
+      font-size: 1.25rem;
       cursor: pointer;
       align-items: center;
       justify-content: center;
+      transition: var(--transition);
     }
 
-    /* Menu mobile déroulant */
     .mobile-nav-drawer {
       display: none;
       position: fixed;
-      top: 95px;
+      top: 90px;
       left: 0;
       right: 0;
       background: rgba(9, 8, 19, 0.98);
       backdrop-filter: blur(25px);
       border-bottom: 2px solid var(--gold-primary);
-      padding: 24px 30px;
+      padding: 20px 24px;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       z-index: 998;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.95);
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
     }
 
     .mobile-nav-drawer.active {
@@ -381,12 +393,19 @@
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: var(--text-white);
-      padding: 10px 0;
+      padding: 12px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-nav-drawer a i {
+      color: var(--pop-pink);
     }
 
     /* ==========================================================================
-       HERO BANNER MULTI-PHOTOS & SLIDER (AÉRÉ & ÉQUILIBRÉ)
+       HERO MULTI-PHOTOS AVEC GESTION DU SWIPE TACTILE
        ========================================================================== */
     .hero-section {
       position: relative;
@@ -395,7 +414,8 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 80px 0 120px;
+      padding: 70px 0 120px;
+      touch-action: pan-y; /* Permet le swipe horizontal sans bloquer le scroll vertical */
     }
 
     .hero-slides-wrapper {
@@ -445,7 +465,7 @@
       border-radius: var(--radius-full);
       background: rgba(18, 16, 33, 0.9);
       border: 1px solid var(--gold-primary);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       font-size: 0.82rem;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -458,10 +478,10 @@
 
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
       font-weight: 800;
       line-height: 1.25;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .hero-title .gold-text {
@@ -477,49 +497,52 @@
     }
 
     .hero-subtitle {
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      font-size: clamp(1rem, 2vw, 1.22rem);
       color: var(--text-muted);
       max-width: 760px;
-      margin: 0 auto 40px;
+      margin: 0 auto 36px;
       font-weight: 400;
-      line-height: 1.7;
+      line-height: 1.65;
     }
 
     .hero-cta-group {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
     /* Dock des vignettes Hero */
     .hero-dock {
       position: absolute;
-      bottom: 28px;
+      bottom: 25px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: rgba(18, 16, 33, 0.88);
       backdrop-filter: blur(14px);
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: var(--radius-full);
       border: 1px solid var(--border-gold);
+      max-width: 92vw;
+      overflow-x: auto;
     }
 
     .dock-item {
       position: relative;
-      width: 58px;
-      height: 42px;
+      width: 56px;
+      height: 40px;
       border-radius: 8px;
       overflow: hidden;
       cursor: pointer;
       border: 2px solid transparent;
       opacity: 0.6;
       transition: var(--transition);
+      flex-shrink: 0;
     }
 
     .dock-item img {
@@ -531,7 +554,7 @@
     .dock-item.active {
       opacity: 1;
       border-color: var(--gold-primary);
-      transform: scale(1.1);
+      transform: scale(1.08);
       box-shadow: 0 0 14px rgba(223, 183, 108, 0.5);
     }
 
@@ -568,15 +591,15 @@
       color: var(--bg-dark);
     }
 
-    .hero-nav-arrow.prev { left: 28px; }
-    .hero-nav-arrow.next { right: 28px; }
+    .hero-nav-arrow.prev { left: 24px; }
+    .hero-nav-arrow.next { right: 24px; }
 
     /* ==========================================================================
        SECTION TITRES COMMUNS
        ========================================================================== */
     .section-header {
       text-align: center;
-      margin-bottom: 55px;
+      margin-bottom: 50px;
     }
 
     .section-badge {
@@ -595,7 +618,7 @@
 
     .section-title {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
       font-weight: 700;
       margin-bottom: 16px;
       background: var(--gold-gradient);
@@ -613,10 +636,10 @@
     }
 
     /* ==========================================================================
-       SECTION 1 : MANIFESTE (AFFICHE.JPG & TEXTES AÉRÉS)
+       SECTION 1 : MANIFESTE
        ========================================================================== */
     .manifesto-section {
-      padding: 110px 0;
+      padding: 95px 0;
       background: var(--bg-surface);
       border-top: 1px solid rgba(223, 183, 108, 0.15);
       border-bottom: 1px solid rgba(223, 183, 108, 0.15);
@@ -625,7 +648,7 @@
     .manifesto-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 65px;
+      gap: 60px;
       align-items: center;
     }
 
@@ -680,20 +703,20 @@
 
     .manifesto-content h3 {
       font-family: var(--font-serif);
-      font-size: 2.25rem;
-      margin-bottom: 22px;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
       line-height: 1.3;
     }
 
     .manifesto-content p {
       color: var(--text-muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       font-size: 1.05rem;
       line-height: 1.7;
     }
 
     .manifesto-points {
-      margin: 32px 0;
+      margin: 30px 0;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -735,16 +758,16 @@
     }
 
     /* ==========================================================================
-       SECTION 2 : LIEUX SIGNATURES (LOBBY, BAINS, JACKPOT)
+       SECTION 2 : LIEUX SIGNATURES
        ========================================================================== */
     .spaces-section {
-      padding: 100px 0;
+      padding: 95px 0;
     }
 
     .spaces-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      gap: 30px;
     }
 
     .space-card {
@@ -797,7 +820,7 @@
     }
 
     .space-body {
-      padding: 28px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
@@ -835,10 +858,10 @@
     }
 
     /* ==========================================================================
-       SECTION 3 : CHECK-IN JACKPOT (DUO VINTAGE & DIGITAL)
+       SECTION 3 : CHECK-IN JACKPOT
        ========================================================================== */
     .checkin-section {
-      padding: 100px 0;
+      padding: 95px 0;
       background: linear-gradient(180deg, var(--bg-surface) 0%, #15122b 100%);
       border-top: 1px solid var(--border-gold);
       border-bottom: 1px solid var(--border-gold);
@@ -847,7 +870,7 @@
     .checkin-wrapper {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 55px;
+      gap: 50px;
       align-items: center;
     }
 
@@ -943,13 +966,13 @@
        SECTION 4 : CHAMBRES & SUITES (SPRITE CSS SANS TEXTE DU BAS)
        ========================================================================== */
     .rooms-section {
-      padding: 100px 0;
+      padding: 95px 0;
     }
 
     .rooms-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      gap: 30px;
     }
 
     .room-card {
@@ -969,7 +992,7 @@
       border-color: var(--gold-primary);
     }
 
-    /* Découpe au millimètre du sprite chambres.png pour masquer le texte blanc d'origine */
+    /* Découpe au millimètre du sprite chambres.png pour masquer le texte blanc du bas */
     .room-photo-frame {
       width: 100%;
       height: 385px;
@@ -1083,14 +1106,14 @@
       background: var(--bg-dark);
       border: 1px solid var(--gold-primary);
       border-radius: var(--radius-lg);
-      padding: 42px;
+      padding: 40px;
       box-shadow: var(--shadow-luxury);
     }
 
     .booking-form-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
+      gap: 20px;
       margin-bottom: 26px;
     }
 
@@ -1108,15 +1131,17 @@
       color: var(--gold-light);
     }
 
+    /* Taille de police 16px sur mobile anti-zoom iOS */
     .form-group input, .form-group select {
       background: var(--bg-surface-elevated);
       border: 1px solid rgba(223, 183, 108, 0.3);
       padding: 13px 16px;
       border-radius: var(--radius-sm);
       color: white;
-      font-size: 0.95rem;
+      font-size: 16px;
       outline: none;
       transition: var(--transition);
+      width: 100%;
     }
 
     .form-group input:focus, .form-group select:focus {
@@ -1161,23 +1186,23 @@
     }
 
     /* ==========================================================================
-       SECTION 6 : BOUTIQUE POP-UP COLLECTOR
+       SECTION 6 : BOUTIQUE COLLECTOR
        ========================================================================== */
     .boutique-section {
-      padding: 100px 0;
+      padding: 95px 0;
     }
 
     .boutique-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 26px;
+      gap: 24px;
     }
 
     .product-card {
       background: var(--bg-surface);
       border: 1px solid rgba(223, 183, 108, 0.2);
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       transition: var(--transition);
@@ -1285,7 +1310,7 @@
        SECTION 7 : CASINO & MACHINE À SOUS
        ========================================================================== */
     .casino-section {
-      padding: 100px 0;
+      padding: 95px 0;
       background: linear-gradient(180deg, #120e24 0%, var(--bg-dark) 100%);
       border-top: 1px solid var(--border-gold);
       border-bottom: 1px solid var(--border-gold);
@@ -1295,7 +1320,7 @@
     .casino-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 55px;
+      gap: 50px;
       align-items: center;
     }
 
@@ -1344,7 +1369,7 @@
       background: var(--bg-surface);
       border: 2px solid var(--gold-primary);
       border-radius: var(--radius-lg);
-      padding: 38px;
+      padding: 35px 25px;
       text-align: center;
       box-shadow: 0 0 35px rgba(223, 183, 108, 0.2);
     }
@@ -1352,20 +1377,20 @@
     .slot-reels-row {
       display: flex;
       justify-content: center;
-      gap: 16px;
-      margin: 28px 0;
+      gap: 14px;
+      margin: 26px 0;
     }
 
     .slot-reel {
-      width: 95px;
-      height: 105px;
+      width: 90px;
+      height: 100px;
       background: var(--bg-dark);
       border: 2px solid var(--gold-light);
       border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.6rem;
+      font-size: 2.5rem;
       box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.85);
       user-select: none;
     }
@@ -1379,16 +1404,16 @@
     }
 
     /* ==========================================================================
-       SECTION 8 : GALERIE PHOTOS & LIGHTBOX
+       SECTION 8 : GALERIE COMPLÈTE & LIGHTBOX
        ========================================================================== */
     .gallery-section {
-      padding: 100px 0;
+      padding: 95px 0;
     }
 
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
     .gallery-item {
@@ -1441,7 +1466,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
     }
 
     .lightbox-modal.active {
@@ -1520,7 +1545,7 @@
     }
 
     .cart-header {
-      padding: 22px 26px;
+      padding: 22px 24px;
       border-bottom: 1px solid rgba(223, 183, 108, 0.2);
       display: flex;
       align-items: center;
@@ -1543,7 +1568,7 @@
 
     .cart-body {
       flex-grow: 1;
-      padding: 24px;
+      padding: 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -1596,7 +1621,7 @@
     }
 
     .cart-footer {
-      padding: 22px 26px;
+      padding: 22px 24px;
       border-top: 1px solid rgba(223, 183, 108, 0.2);
       background: var(--bg-dark);
     }
@@ -1614,7 +1639,7 @@
       padding: 9px 13px;
       border-radius: var(--radius-sm);
       color: white;
-      font-size: 0.85rem;
+      font-size: 16px; /* Anti-zoom mobile */
     }
 
     .cart-total-row {
@@ -1627,12 +1652,12 @@
     }
 
     /* ==========================================================================
-       CONCIERGE FLOTTANT "LUCIEN"
+       CONCIERGE FLOTTANT "LUCIEN" (BOTTOM-SHEET SUR MOBILE)
        ========================================================================== */
     .chatbot-wrapper {
       position: fixed;
-      bottom: 25px;
-      right: 25px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      right: 20px;
       z-index: 9990;
       display: flex;
       flex-direction: column;
@@ -1642,7 +1667,7 @@
     .chat-teaser-bubble {
       background: rgba(18, 16, 33, 0.96);
       border: 1px solid var(--gold-primary);
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 16px 16px 2px 16px;
       font-size: 0.82rem;
       color: var(--gold-light);
@@ -1763,7 +1788,7 @@
 
     .chat-body {
       flex-grow: 1;
-      padding: 20px;
+      padding: 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -1818,7 +1843,7 @@
     }
 
     .chat-input-bar {
-      padding: 12px 18px;
+      padding: 12px 16px;
       background: var(--bg-dark);
       border-top: 1px solid rgba(223, 183, 108, 0.2);
       display: flex;
@@ -1832,13 +1857,13 @@
       padding: 10px 16px;
       border-radius: var(--radius-full);
       color: white;
-      font-size: 0.85rem;
+      font-size: 16px; /* Anti-zoom mobile */
       outline: none;
     }
 
     .chat-send-btn {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: var(--gold-gradient);
       border: none;
@@ -1847,35 +1872,36 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     /* ==========================================================================
-       FOOTER DU SITE
+       FOOTER
        ========================================================================== */
     .site-footer {
       background: #06050d;
       border-top: 1px solid var(--border-gold);
-      padding: 75px 0 35px;
+      padding: 70px 0 35px;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 45px;
-      margin-bottom: 55px;
+      gap: 40px;
+      margin-bottom: 50px;
     }
 
     .footer-col h5 {
       font-family: var(--font-serif);
       color: var(--gold-light);
       font-size: 1.15rem;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .footer-col p {
       color: var(--text-muted);
       font-size: 0.92rem;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       line-height: 1.6;
     }
 
@@ -1898,7 +1924,7 @@
 
     .footer-bottom {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 28px;
+      padding-top: 25px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1907,16 +1933,17 @@
     }
 
     /* ==========================================================================
-       MEDIA QUERIES (ADAPTATION TOUTES RÉSOLUTIONS)
+       MEDIA QUERIES ULTRA-POUSSÉES (DÉTECTION AUTOMATIQUE DU FORMAT SMARTPHONE)
        ========================================================================== */
-    @media (max-width: 1240px) {
+    @media (max-width: 1200px) {
       .main-nav { gap: 14px; }
       .nav-link { font-size: 0.76rem; letter-spacing: 0.8px; }
-      .brand-logo { padding-right: 18px; margin-right: 12px; }
+      .brand-logo { padding-right: 16px; }
       .btn-gold { padding: 10px 18px; font-size: 0.8rem; }
     }
 
-    @media (max-width: 1080px) {
+    /* Tablettes & Petits Écrans Portables */
+    @media (max-width: 1024px) {
       .main-nav { display: none; }
       .mobile-nav-toggle { display: flex; }
       .brand-logo { border-right: none; padding-right: 0; }
@@ -1927,14 +1954,62 @@
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
 
+    /* SMARTPHONES (Toutes marques : iPhone, Samsung Galaxy, Pixel...) */
     @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .header-inner { height: 75px; }
+      .logo-badge { width: 40px; height: 40px; font-size: 1.15rem; }
+      .brand-title { font-size: 1.05rem; }
+      .brand-sub { font-size: 0.58rem; letter-spacing: 1.5px; }
+      
+      .btn-gold span { display: none; } /* Mode compact sur mobile */
+      .btn-gold { padding: 10px 14px; font-size: 0.95rem; }
+      .btn-gold i { margin: 0; }
+
+      .hero-section { min-height: 80vh; padding: 40px 0 110px; }
+      .hero-nav-arrow { display: none; } /* Navigation au doigt (Swipe) sur mobile */
+      .hero-tag { font-size: 0.72rem; padding: 6px 16px; }
+      .hero-dock { bottom: 15px; padding: 6px 12px; gap: 8px; }
+      .dock-item { width: 46px; height: 34px; }
+      .dock-caption { display: none; } /* Gagne de la place sur mobile */
+
       .spaces-grid, .rooms-grid, .boutique-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .checkin-images-duo { grid-template-columns: 1fr; }
+      
       .booking-form-grid { grid-template-columns: 1fr; }
-      .booking-summary-bar { flex-direction: column; gap: 18px; align-items: flex-start; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .chat-window { width: 90vw; right: -10px; }
+      .booking-calculator-card { padding: 24px 18px; }
+      .booking-summary-bar { flex-direction: column; gap: 16px; align-items: flex-start; padding: 18px 20px; }
+      
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+
+      /* Panier Drawer plein écran sur mobile */
+      .cart-drawer { width: 100%; max-width: 100vw; }
+
+      /* CHATBOT LUCIEN FORMAT "BOTTOM SHEET" MOBILE NATIF */
+      .chat-window {
+        position: fixed;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: 84vh !important;
+        max-height: 84vh !important;
+        border-radius: 24px 24px 0 0 !important;
+        border-bottom: none !important;
+        box-shadow: 0 -10px 40px rgba(0,0,0,0.9) !important;
+      }
+      .chat-teaser-bubble { max-width: 250px; font-size: 0.75rem; }
+      .chatbot-wrapper { right: 16px; bottom: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .slot-reel { width: 75px; height: 85px; font-size: 2rem; }
+      .slot-reels-row { gap: 10px; }
+      .room-photo-frame { height: 280px; }
+      .space-img-wrapper { height: 210px; }
+      .checkin-img-card img { height: 220px; }
     }
   </style>
 </head>
@@ -1943,11 +2018,11 @@
   <!-- Ruban arc-en-ciel supérieur -->
   <div class="rainbow-ribbon"></div>
 
-  <!-- HEADER PRINCIPAL AVEC NAVIGATION CLAIRE & AÉRÉE -->
+  <!-- HEADER UNIQUE MULTI-SUPPORT -->
   <header class="site-header">
     <div class="container header-inner">
       
-      <!-- Logo et Signature bien isolés -->
+      <!-- Logo et sous-titre -->
       <a href="#hero" class="brand-logo">
         <div class="logo-badge">💎</div>
         <div class="logo-text-group">
@@ -1956,7 +2031,7 @@
         </div>
       </a>
 
-      <!-- Menu Principal (Centré, avec espacements réguliers et anti-retour ligne) -->
+      <!-- Menu Bureau -->
       <nav class="main-nav">
         <a href="#manifesto" class="nav-link">L'Alliance</a>
         <a href="#spaces" class="nav-link">Lieux</a>
@@ -1967,39 +2042,39 @@
         <a href="#galerie" class="nav-link">Galerie</a>
       </nav>
 
-      <!-- Actions Droite (Panier, Réserver & Burger mobile) -->
+      <!-- Actions (Panier, Réserver & Bouton Burger Mobile) -->
       <div class="header-actions">
         <button class="cart-btn-trigger" onclick="toggleCartDrawer()" aria-label="Panier">
           <i class="fa-solid fa-bag-shopping"></i>
           <span class="cart-badge" id="cart-counter">0</span>
         </button>
 
-        <a href="#reservation" class="btn-gold">
+        <a href="#reservation" class="btn-gold" aria-label="Réserver">
           <i class="fa-solid fa-calendar-check"></i>
           <span>Réserver</span>
         </a>
 
-        <button class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Menu">
+        <button class="mobile-nav-toggle" onclick="toggleMobileMenu()" aria-label="Menu Mobile">
           <i class="fa-solid fa-bars" id="burger-icon"></i>
         </button>
       </div>
     </div>
 
-    <!-- Menu mobile déroulant -->
+    <!-- Tiroir déroulant Mobile -->
     <div class="mobile-nav-drawer" id="mobile-drawer">
-      <a href="#manifesto" onclick="toggleMobileMenu()">L'Alliance</a>
-      <a href="#spaces" onclick="toggleMobileMenu()">Lieux Signatures</a>
-      <a href="#checkin" onclick="toggleMobileMenu()">Check-in Jackpot</a>
-      <a href="#chambres" onclick="toggleMobileMenu()">Chambres & Suites</a>
-      <a href="#boutique" onclick="toggleMobileMenu()">Boutique Collector</a>
-      <a href="#casino" onclick="toggleMobileMenu()">Le Casino Barrière</a>
-      <a href="#galerie" onclick="toggleMobileMenu()">Galerie Photos</a>
+      <a href="#manifesto" onclick="closeMobileMenu()"><span>L'Alliance</span> <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#spaces" onclick="closeMobileMenu()"><span>Lieux Signatures</span> <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#checkin" onclick="closeMobileMenu()"><span>Check-in Jackpot</span> <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#chambres" onclick="closeMobileMenu()"><span>Chambres & Suites</span> <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#boutique" onclick="closeMobileMenu()"><span>Boutique Collector</span> <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#casino" onclick="closeMobileMenu()"><span>Le Casino Barrière</span> <i class="fa-solid fa-chevron-right"></i></a>
+      <a href="#galerie" onclick="closeMobileMenu()"><span>Galerie Photos</span> <i class="fa-solid fa-chevron-right"></i></a>
     </div>
   </header>
 
-  <!-- HERO MULTI-PHOTOS SLIDER -->
+  <!-- HERO SLIDER MULTI-PHOTOS (AVEC BALAYAGE TACTILE / SWIPE SUR MOBILE) -->
   <section id="hero" class="hero-section">
-    <div class="hero-slides-wrapper">
+    <div class="hero-slides-wrapper" id="hero-slider-touch">
       <div class="hero-slide active" style="background-image: url('hotel.png');" data-title="Façade Palace Barrière"></div>
       <div class="hero-slide" style="background-image: url('lobby.jpg');" data-title="Grand Lobby Bocca Pop"></div>
       <div class="hero-slide" style="background-image: url('bains.jpg');" data-title="Les Bains Écarlates"></div>
@@ -2039,7 +2114,7 @@
     </div>
   </section>
 
-  <!-- SECTION 1 : MANIFESTE DE LA COLLABORATION -->
+  <!-- SECTION 1 : MANIFESTE -->
   <section id="manifesto" class="manifesto-section">
     <div class="container manifesto-grid">
       <div class="manifesto-poster-card">
@@ -2065,14 +2140,14 @@
             <div class="point-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
             <div class="point-text">
               <strong>Design Sur-Mesure & Curiosités</strong>
-              <span>Mobilier gainé de cuir, touches de couleurs fluorescentes et objets d'art signés.</span>
+              <span>Mobilier gainé de cuir, touches fluorescentes et objets d'art signés.</span>
             </div>
           </div>
           <div class="point-item">
             <div class="point-icon"><i class="fa-solid fa-gem"></i></div>
             <div class="point-text">
               <strong>Check-in Ludique & Surclassement</strong>
-              <span>Activez la machine à sous de la réception pour tenter de gagner votre suite ou un cocktail signature.</span>
+              <span>Activez la machine à sous de la réception pour tenter de gagner votre suite.</span>
             </div>
           </div>
         </div>
@@ -2116,7 +2191,7 @@
           </div>
           <div class="space-body">
             <h4>Les Bains Écarlates</h4>
-            <p>Bassin chauffé ceinturé d'arches vermillon, transats sculpturaux et fontaine à bulles relaxante parfumée aux agrumes.</p>
+            <p>Bassin chauffé ceinturé d'arches vermillon, transats sculpturaux et fontaine relaxante parfumée aux agrumes.</p>
             <div class="space-footer">
               <span class="space-feature"><i class="fa-solid fa-spa"></i> Soins & Spa Pylones</span>
               <button class="btn-add-cart" onclick="scrollToSection('reservation')">Explorer</button>
@@ -2161,7 +2236,7 @@
         <span class="section-badge">Rituel d'Arrivée Exclusif</span>
         <h2 class="section-title">Le Check-in Jackpot Barrière</h2>
         <p style="color: var(--text-muted); margin-bottom: 25px; line-height: 1.6;">
-          Dès vos premiers pas, le jeu s'invite. Choisissez entre le charme de notre bandit-manchot à manette mécanique ou la console tactile futuriste.
+          Dès vos premiers pas, le jeu s'invite. Choisissez entre le charme de notre bandit-manchot vintage ou la console tactile futuriste.
         </p>
 
         <div class="step-list">
@@ -2169,7 +2244,7 @@
             <div class="step-num">1</div>
             <div class="step-content">
               <h5>Présentation & Clé Électronique</h5>
-              <p>Validez votre réservation et insérez votre carte magique dorée dans le récepteur.</p>
+              <p>Validez votre réservation et insérez votre carte dorée dans le récepteur.</p>
             </div>
           </div>
           <div class="step-box">
@@ -2191,7 +2266,7 @@
     </div>
   </section>
 
-  <!-- SECTION 4 : CHAMBRES & SUITES DESIGN (SPRITE SANS TEXTE DU BAS) -->
+  <!-- SECTION 4 : CHAMBRES & SUITES (SPRITE CSS SANS TEXTE DU BAS) -->
   <section id="chambres" class="rooms-section">
     <div class="container">
       <div class="section-header">
@@ -2211,7 +2286,7 @@
             <p>Tête de lit capitonnée turquoise, applique rétro-éclairée lunettes géantes et salle de bain marbre et jaune citron.</p>
             <div class="room-specs">
               <span><i class="fa-solid fa-maximize"></i> 32 m²</span>
-              <span><i class="fa-solid fa-bed"></i> Lit King Size</span>
+              <span><i class="fa-solid fa-bed"></i> Lit King</span>
               <span><i class="fa-solid fa-bath"></i> Baignoire</span>
             </div>
             <div class="room-card-bottom">
@@ -2257,7 +2332,7 @@
             <p>Cocon de sérénité bleu lagon et notes orangées chaudes. Balcon filant fleuri donnant sur les toits parisiens.</p>
             <div class="room-specs">
               <span><i class="fa-solid fa-maximize"></i> 40 m²</span>
-              <span><i class="fa-solid fa-mug-hot"></i> Machine Espresso</span>
+              <span><i class="fa-solid fa-mug-hot"></i> Espresso</span>
               <span><i class="fa-solid fa-wifi"></i> Fibre VIP</span>
             </div>
             <div class="room-card-bottom">
@@ -2279,7 +2354,7 @@
       <div class="section-header">
         <span class="section-badge">Calculateur Immédiat</span>
         <h2 class="section-title">Réservez Votre Séjour</h2>
-        <p class="section-desc">Bénéficiez du meilleur tarif garanti, de jetons de casino offerts et des codes de réduction obtenus aux jeux.</p>
+        <p class="section-desc">Meilleur tarif garanti, jetons de casino offerts et codes promo appliqués instantanément.</p>
       </div>
 
       <div class="booking-calculator-card">
@@ -2310,7 +2385,7 @@
             </div>
 
             <div class="form-group">
-              <label for="book-promo">Code Avantage / Casino</label>
+              <label for="book-promo">Code Casino / Promo</label>
               <input type="text" id="book-promo" placeholder="Ex : POP-2025" oninput="calculateBookingPrice()">
             </div>
           </div>
@@ -2418,7 +2493,7 @@
         <img src="casino-pince.jpg" alt="Casino Barrière et Machine à Pince" onclick="openLightbox('casino-pince.jpg', 'Casino Privilège & Machine à Pince VIP')">
         <div class="casino-vip-overlay">
           <h5>Salon Privé & Jeux de Hasard</h5>
-          <p>Blackjack, Roulettes anglaises et la légendaire « Machine à Pince Haute Couture » chargée de bijoux et lots d'exception.</p>
+          <p>Blackjack, Roulettes anglaises et la mythique « Machine à Pince VIP » chargée de lots d'exception.</p>
         </div>
       </div>
 
@@ -2455,7 +2530,7 @@
       <div class="section-header">
         <span class="section-badge">Instantanés</span>
         <h2 class="section-title">Galerie Photographiée</h2>
-        <p class="section-desc">Cliquez sur chaque photo pour l'ouvrir en haute définition.</p>
+        <p class="section-desc">Touchez chaque photo pour l'ouvrir en plein écran.</p>
       </div>
 
       <div class="gallery-grid">
@@ -2581,7 +2656,7 @@
     </div>
   </aside>
 
-  <!-- CHATBOT FLOTTANT : "LUCIEN" -->
+  <!-- CHATBOT FLOTTANT : "LUCIEN LE CONCIERGE" -->
   <div class="chatbot-wrapper" id="chatbot-widget">
     <div class="chat-teaser-bubble" id="chat-teaser" onclick="toggleChatWindow()">
       <span>✨ <strong>Lucien :</strong> Une question sur votre séjour ou les jeux ?</span>
@@ -2624,10 +2699,23 @@
     </div>
   </div>
 
-  <!-- JAVASCRIPT GLOBAL -->
+  <!-- JAVASCRIPT GLOBAL : DÉTECTION MOBILE AUTOMATIQUE & FONCTIONNALITÉS -->
   <script>
     /* ==========================================================================
-       GESTION DU MENU MOBILE
+       DÉTECTION AUTOMATIQUE DU SUPPORT MOBILE & GESTION TACTILE
+       ========================================================================== */
+    const isMobileDevice = () => {
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) 
+        || (window.innerWidth <= 768)
+        || ('ontouchstart' in window);
+    };
+
+    if (isMobileDevice()) {
+      document.body.classList.add('is-mobile-user');
+    }
+
+    /* ==========================================================================
+       MENU MOBILE DÉROULANT
        ========================================================================== */
     function toggleMobileMenu() {
       const drawer = document.getElementById('mobile-drawer');
@@ -2642,8 +2730,16 @@
       }
     }
 
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const icon = document.getElementById('burger-icon');
+      drawer.classList.remove('active');
+      icon.classList.remove('fa-xmark');
+      icon.classList.add('fa-bars');
+    }
+
     /* ==========================================================================
-       HERO MULTI-PHOTOS SLIDER
+       HERO SLIDER MULTI-PHOTOS AVEC GESTES TACTILES (SWIPE SUR MOBILE)
        ========================================================================== */
     const heroSlides = document.querySelectorAll('.hero-slide');
     const heroDockItems = document.querySelectorAll('.dock-item');
@@ -2688,6 +2784,29 @@
     }
 
     startHeroAutoTimer();
+
+    // Détection du glissement de doigt (Swipe) sur écran tactile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const heroSection = document.getElementById('hero');
+
+    heroSection.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    heroSection.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const threshold = 40; // Seuil minimum en pixels
+      if (touchEndX < touchStartX - threshold) {
+        changeHeroSlide(1); // Swipe vers la gauche -> slide suivant
+      } else if (touchEndX > touchStartX + threshold) {
+        changeHeroSlide(-1); // Swipe vers la droite -> slide précédent
+      }
+    }
 
     /* ==========================================================================
        LIGHTBOX ZOOM
@@ -2828,7 +2947,7 @@
     }
 
     /* ==========================================================================
-       MINI-JEU MACHINE À SOUS (SLOT MACHINE)
+       MINI-JEU MACHINE À SOUS
        ========================================================================== */
     const symbols = ['🕶️', '👑', '🍒', '💎', '🐕', '🍸'];
     let isSpinning = false;
@@ -2903,18 +3022,18 @@
       } else if (type === 'jackpot') {
         addChatMessage('user', 'Comment fonctionne le check-in Jackpot ?');
         setTimeout(() => {
-          addChatMessage('bot', 'À la réception, chaque client actionne notre bandit-manchot ! Vous gagnez systématiquement une surprise : surclassement de chambre, jetons de casino ou coupe de champagne.');
+          addChatMessage('bot', 'À la réception, chaque client actionne notre bandit-manchot ! Vous gagnez systématiquement une surprise : surclassement de chambre, jetons de casino ou champagne.');
         }, 500);
       } else if (type === 'slot') {
         addChatMessage('user', 'Comment obtenir un code réduction ?');
         setTimeout(() => {
-          addChatMessage('bot', 'Rendez-vous dans la rubrique <strong>Casino</strong> plus bas et cliquez sur <em>Lancer les rouleaux</em> ! Vous remporterez <strong>-20%</strong> instantanés.');
+          addChatMessage('bot', 'Rendez-vous dans la rubrique <strong>Casino</strong> plus bas et touchez <em>Lancer les rouleaux</em> pour remporter <strong>-20%</strong> instantanés !');
           scrollToSection('casino');
         }, 500);
       } else if (type === 'bains') {
         addChatMessage('user', 'Parlez-moi des Bains Écarlates.');
         setTimeout(() => {
-          addChatMessage('bot', 'Notre espace bien-être comprend un grand bassin chauffé à 31°C, des voûtes architecturales rouge opéra et une gamme de soins conçus avec Pylones. L\'accès est inclus pour tout séjour !');
+          addChatMessage('bot', 'Notre espace bien-être comprend un grand bassin chauffé à 31°C, des voûtes architecturales rouge opéra et des soins conçus avec Pylones. L\'accès est inclus pour tout séjour !');
         }, 500);
       }
     }
